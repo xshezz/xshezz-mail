@@ -31,7 +31,7 @@
     "build": "electron-builder --publish never",
     "build:win": "electron-builder --win --publish never",
     "build:linux": "electron-builder --linux --publish never",
-    "build:mac": "electron-builder --mac --publish never",
+    "build:mac": "electron-builder --mac --universal --publish never",
     "icon": "electron scripts/make-icon.js",
     "check": "node scripts/check.js"
   },

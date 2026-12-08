@@ -65,7 +65,7 @@ npm run smoke
 ```bash
 npm run build:win     # Windows: NSIS kurulum + taşınabilir EXE
 npm run build:linux   # Linux: AppImage + deb
-npm run build:mac     # macOS: DMG + zip
+npm run build:mac     # macOS: evrensel (Intel + Apple Silicon) DMG + zip
 ```
 
 Çıktılar `dist/` klasörüne yazılır. Uygulama ikonunu yeniden üretmek için:
