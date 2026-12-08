@@ -141,7 +141,12 @@ function applyRelease(release) {
   }
   const uwButton = $('#uw-button');
   if (uwButton) {
-    const target = (assets.win && assets.win.browser_download_url) || release.html_url || RELEASES_URL;
+    const preferred = OS_LABELS[detected] ? detected : 'win';
+    const target =
+      (assets[preferred] && assets[preferred].browser_download_url) ||
+      (assets.win && assets.win.browser_download_url) ||
+      release.html_url ||
+      RELEASES_URL;
     uwButton.href = target;
     uwButton.textContent = 'Hemen İndir';
   }
