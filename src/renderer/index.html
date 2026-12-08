@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr" data-theme="dark" data-wallpaper="aurora" data-platform="win32">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; media-src 'self' data: https: http:; connect-src 'none'; frame-src 'self' data: blob: about:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>XShezz Mail</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="grain"></span>
+  </div>
+
+  <div id="app" class="app">
+    <header id="titlebar" class="titlebar">
+      <div class="tb-left">
+        <div class="mac-space" aria-hidden="true"></div>
+        <button id="sidebar-toggle" class="icon-btn no-drag" type="button" title="Kenar çubuğunu aç/kapat" data-act="toggle-sidebar"></button>
+        <div class="brand no-drag" data-act="brand-home" title="XShezz Mail">
+          <div id="brand-logo" class="brand-logo"></div>
+          <div class="brand-text">
+            <span id="brand-name" class="brand-name">XShezz Mail</span>
+            <span id="brand-sub" class="brand-sub">AÇIK KAYNAK E-POSTA</span>
+          </div>
+        </div>
+      </div>
+      <div class="tb-center no-drag">
+        <label class="global-search" for="global-search">
+          <span id="search-icon" class="search-icon"></span>
+          <input id="global-search" type="text" placeholder="E-posta, kişi veya konu ara…" autocomplete="off" spellcheck="false" />
+          <span class="search-hint">Ctrl K</span>
+          <button id="search-clear" class="search-clear hidden" type="button" title="Aramayı temizle" data-act="clear-search"></button>
+        </label>
+      </div>
+      <div class="tb-right no-drag">
+        <button id="theme-toggle" class="icon-btn" type="button" title="Temayı değiştir" data-act="cycle-theme"></button>
+        <button id="ai-quick" class="ai-pill" type="button" data-act="open-ai">
+          <span id="ai-quick-icon"></span>
+          <span>AI Asistan</span>
+        </button>
+        <div class="tb-sep"></div>
+        <div class="window-controls" id="window-controls">
+          <button class="win-btn" type="button" title="Küçült" data-act="win-minimize"></button>
+          <button class="win-btn" id="win-maximize" type="button" title="Büyüt" data-act="win-maximize"></button>
+          <button class="win-btn win-close" type="button" title="Kapat" data-act="win-close"></button>
+        </div>
+      </div>
+    </header>
+
+    <div id="update-banner" class="update-banner glass hidden" role="status" aria-live="polite"></div>
+
+    <main id="workspace" class="workspace">
+      <aside id="sidebar" class="sidebar glass">
+        <div class="sidebar-inner">
+          <div id="profile-card" class="profile-card no-drag"></div>
+          <button id="compose-btn" class="compose-btn" type="button" data-act="compose">
+            <span class="compose-plus" id="compose-plus"></span>
+            <span>Yeni e-posta</span>
+            <kbd>Ctrl N</kbd>
+          </button>
+          <div class="side-scroll">
+            <section class="side-section" id="accounts-section">
+              <div class="side-title"><span>Hesaplar</span><button class="mini-btn" type="button" title="Hesap ekle" data-act="add-account"><span id="add-account-icon"></span></button></div>
+              <div id="accounts-nav" class="accounts-nav"></div>
+            </section>
+            <section class="side-section folders-section">
+              <div class="side-title"><span>Klasörler</span><span id="folders-status" class="side-status"></span></div>
+              <div id="folders-nav" class="folders-nav"></div>
+            </section>
+          </div>
+          <div class="sidebar-footer">
+            <button class="footer-btn" type="button" data-act="open-ai">
+              <span class="footer-ic" id="footer-ai-icon"></span>
+              <span class="footer-txt"><strong>Yapay Zekâ</strong><small id="ai-provider-label">Yerleşik</small></span>
+              <span class="status-dot" id="ai-status-dot"></span>
+            </button>
+            <button class="footer-btn" type="button" data-act="open-settings">
+              <span class="footer-ic" id="footer-settings-icon"></span>
+              <span class="footer-txt"><strong>Ayarlar</strong><small>Görünüm, hesaplar, gizlilik</small></span>
+              <span class="status-dot" id="update-status-dot"></span>
+            </button>
+            <div class="sidebar-signature">
+              <span>XShezz Mail <span id="side-version">v1.0.0</span></span>
+              <span class="open-source-chip">MIT · Açık Kaynak</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section id="list-pane" class="list-pane glass">
+        <header class="pane-head">
+          <div class="pane-head-copy">
+            <div id="account-crumb" class="pane-eyebrow"></div>
+            <h1 id="folder-title" class="pane-title">Gelen Kutusu</h1>
+          </div>
+          <div class="pane-actions">
+            <button id="refresh-btn" class="icon-btn" type="button" title="Yenile" data-act="refresh"><span id="refresh-icon"></span></button>
+            <button class="icon-btn" type="button" title="Klasör işlemleri" data-act="folder-menu"><span id="folder-menu-icon"></span></button>
+          </div>
+        </header>
+        <div id="list-tools" class="list-tools"></div>
+        <div id="bulk-bar" class="bulk-bar hidden"></div>
+        <div id="mail-list" class="mail-list" role="listbox" aria-label="E-posta listesi"></div>
+        <div id="list-empty" class="list-empty hidden"></div>
+        <footer id="list-footer" class="list-footer"></footer>
+      </section>
+
+      <section id="reader-pane" class="reader-pane glass">
+        <div id="reader" class="reader-scroll"></div>
+      </section>
+    </main>
+
+    <aside id="ai-drawer" class="ai-drawer glass hidden" aria-hidden="true">
+      <header class="drawer-head">
+        <div class="drawer-title">
+          <span class="ai-orb" id="ai-orb"></span>
+          <div><strong>XShezz AI</strong><small id="ai-model-label">Yerleşik ücretsiz asistan</small></div>
+        </div>
+        <div class="drawer-head-actions">
+          <button class="icon-btn" type="button" title="AI ayarları" data-act="open-ai-settings"><span id="ai-settings-icon"></span></button>
+          <button class="icon-btn" type="button" title="Kapat" data-act="close-ai"><span id="close-ai-icon"></span></button>
+        </div>
+      </header>
+      <div class="ai-tabs" role="tablist">
+        <button class="ai-tab active" type="button" data-act="ai-tab" data-tab="chat" role="tab">Sohbet</button>
+        <button class="ai-tab" type="button" data-act="ai-tab" data-tab="command" role="tab">E-posta işlemleri</button>
+        <span class="ai-tab-glow"></span>
+      </div>
+      <div id="ai-chat-view" class="ai-view">
+        <div id="ai-context" class="ai-context"></div>
+        <div id="ai-quick" class="ai-quick"></div>
+        <div id="ai-chat-scroll" class="ai-chat-scroll"></div>
+        <div class="ai-composer">
+          <textarea id="ai-input" rows="1" placeholder="Bir şey sorun veya yanıt taslağı isteyin…" spellcheck="false"></textarea>
+          <button id="ai-send" class="send-round" type="button" title="Gönder" data-act="ai-send"><span id="ai-send-icon"></span></button>
+        </div>
+        <p class="ai-disclaimer">AI çıktıları hata yapabilir. Özel e-postaları üçüncü taraf sağlayıcılara göndermeden önce gizlilik ayarlarını kontrol edin.</p>
+      </div>
+      <div id="ai-command-view" class="ai-view hidden">
+        <div class="command-intro">
+          <p>Doğal dille e-postalarınızı yönetin. Asistan önce bir plan hazırlar, siz onayladıktan sonra uygular.</p>
+          <div class="command-examples" id="command-examples"></div>
+        </div>
+        <div id="ai-plan-area" class="ai-chat-scroll"></div>
+        <div class="ai-composer">
+          <input id="ai-command-input" type="text" placeholder="Örn. Amazon’dan gelenleri spam’a taşı" autocomplete="off" spellcheck="false" />
+          <button id="ai-command-send" class="send-round" type="button" title="Plan oluştur" data-act="ai-command-send"><span id="ai-command-icon"></span></button>
+        </div>
+        <p class="ai-disclaimer">Silme ve boşaltma işlemleri onayınızdan sonra uygulanır. Kritik işlemlerde dikkatli olun.</p>
+      </div>
+    </aside>
+
+    <div id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Ayarlar"></div>
+    <div id="modal-root" class="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+    <div id="splash" class="splash">
+      <div class="splash-brand">
+        <div id="splash-logo" class="splash-logo"></div>
+        <div class="splash-copy">
+          <h1>XShezz Mail</h1>
+          <p>Açık kaynak, camsı, çok profilli e-posta deneyimi.</p>
+        </div>
+      </div>
+      <div class="splash-loader"><span></span></div>
+      <div id="splash-status" class="splash-status">Uygulama hazırlanıyor…</div>
+      <div id="splash-error" class="splash-error hidden"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="72" y1="28" x2="448" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b2452"/>
+      <stop offset="0.42" stop-color="#10152f"/>
+      <stop offset="0.76" stop-color="#221c46"/>
+      <stop offset="1" stop-color="#0a0d1f"/>
+    </linearGradient>
+    <radialGradient id="auroraA" cx="0" cy="0" r="1" gradientTransform="translate(150 118) rotate(52) scale(270 210)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6d8cff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#6d8cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auroraB" cx="0" cy="0" r="1" gradientTransform="translate(410 388) rotate(-140) scale(250 190)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5fe3ce" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5fe3ce" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auroraC" cx="0" cy="0" r="1" gradientTransform="translate(420 100) rotate(150) scale(180 140)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e78cff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e78cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassFill" x1="140" y1="150" x2="380" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#9fb5ff" stop-opacity="0.13"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="108" y1="122" x2="412" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#c9d6ff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#8ea4ff" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="cross" x1="196" y1="214" x2="322" y2="346" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#bcd8ff"/>
+      <stop offset="1" stop-color="#75f0da"/>
+    </linearGradient>
+    <filter id="blurA" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="blurB" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="26" flood-color="#050814" flood-opacity="0.45"/>
+    </filter>
+    <clipPath id="squircle">
+      <rect x="16" y="16" width="480" height="480" rx="118"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect x="16" y="16" width="480" height="480" fill="url(#bg)"/>
+    <ellipse cx="150" cy="118" rx="230" ry="170" fill="url(#auroraA)" filter="url(#blurA)"/>
+    <ellipse cx="410" cy="388" rx="220" ry="160" fill="url(#auroraB)" filter="url(#blurA)"/>
+    <ellipse cx="420" cy="100" rx="160" ry="120" fill="url(#auroraC)" filter="url(#blurA)"/>
+
+    <g filter="url(#soft)">
+      <rect x="112" y="142" width="288" height="228" rx="52" fill="url(#glassFill)" stroke="url(#rim)" stroke-width="3"/>
+      <path d="M120 176 L256 264 L392 176" fill="none" stroke="url(#rim)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <path d="M124 344 L220 258" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="3" stroke-linecap="round"/>
+      <path d="M388 344 L292 258" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="3" stroke-linecap="round"/>
+
+      <g filter="url(#blurB)" opacity="0.7">
+        <path d="M207 224 L305 336" stroke="#79e9d8" stroke-width="18" stroke-linecap="round"/>
+        <path d="M305 224 L207 336" stroke="#8ba0ff" stroke-width="18" stroke-linecap="round"/>
+      </g>
+      <path d="M207 224 L305 336" stroke="url(#cross)" stroke-width="15" stroke-linecap="round"/>
+      <path d="M305 224 L207 336" stroke="url(#cross)" stroke-width="15" stroke-linecap="round"/>
+    </g>
+
+    <rect x="17" y="17" width="478" height="478" rx="117" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+    <path d="M94 38 C170 18 265 20 344 46" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <ellipse cx="142" cy="88" rx="120" ry="52" fill="#ffffff" opacity="0.05"/>
+  </g>
+</svg>

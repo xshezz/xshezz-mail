@@ -1,0 +1,123 @@
+{
+  "name": "xshezz-mail",
+  "productName": "XShezz Mail",
+  "version": "1.0.0",
+  "description": "Açık kaynak, camsı tasarımlı, çok profilli, yapay zekâ destekli masaüstü e-posta istemcisi.",
+  "main": "src/main/index.js",
+  "author": {
+    "name": "xshezz",
+    "email": "mail@xshezz.com",
+    "url": "https://github.com/xshezz"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/xshezz/xshezz-mail",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xshezz/xshezz-mail.git"
+  },
+  "keywords": [
+    "email",
+    "mail",
+    "electron",
+    "glassmorphism",
+    "imap",
+    "smtp",
+    "open-source"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "smoke": "electron . --smoke-test",
+    "build": "electron-builder --publish never",
+    "build:win": "electron-builder --win --publish never",
+    "build:linux": "electron-builder --linux --publish never",
+    "build:mac": "electron-builder --mac --publish never",
+    "icon": "electron scripts/make-icon.js",
+    "check": "node scripts/check.js"
+  },
+  "build": {
+    "appId": "com.xshezz.mail",
+    "productName": "XShezz Mail",
+    "copyright": "Copyright © 2026 xshezz",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "site/panel.html",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "artifactName": "XShezz-Mail-Setup-${version}.${ext}",
+      "shortcutName": "XShezz Mail"
+    },
+    "portable": {
+      "artifactName": "XShezz-Mail-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "artifactName": "XShezz-Mail-${version}-${arch}.${ext}",
+      "darkModeSupport": true
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network",
+      "icon": "build/icon.png",
+      "maintainer": "xshezz <mail@xshezz.com>",
+      "artifactName": "XShezz-Mail-${version}-${arch}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "xshezz",
+        "repo": "xshezz-mail",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.2",
+    "nodemailer": "^10.6.4",
+    "sanitize-html": "^2.18.2",
+    "smtp-server": "^3.21.9"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

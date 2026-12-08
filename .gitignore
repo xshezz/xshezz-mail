@@ -1,0 +1,42 @@
+# Bağımlılıklar
+node_modules/
+
+# Paketleme çıktıları
+dist/
+out/
+release/
+*.blockmap
+
+# Günlükler ve geçici dosyalar
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.part
+.cache/
+
+# Ortam ve gizli dosyalar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+xshezz-mail.json
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör dosyaları
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Ekran görüntüsü geçici dosyaları
+site/screens/*.tmp.png

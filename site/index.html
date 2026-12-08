@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XShezz Mail — Cam gibi berrak, açık kaynak e-posta</title>
+  <meta name="description" content="XShezz Mail; çok profilli, camsı tasarımlı, yapay zekâ destekli, tamamen açık kaynak (MIT) bir masaüstü e-posta istemcisidir. Windows, Linux ve macOS." />
+  <meta name="theme-color" content="#070a13" />
+  <meta property="og:title" content="XShezz Mail" />
+  <meta property="og:description" content="Cam gibi berrak, açık kaynak e-posta. Windows, Linux ve macOS." />
+  <meta property="og:image" content="logo.svg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="grain"></span>
+  </div>
+
+  <header class="site-nav">
+    <a class="nav-brand" href="#top" aria-label="XShezz Mail ana sayfa">
+      <img src="logo.svg" alt="" width="36" height="36" />
+      <span>XShezz <em>Mail</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Site bölümleri">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#ai">Yapay Zekâ</a>
+      <a href="#panel">Web Paneli</a>
+      <a href="#guncellemeler">Güncellemeler</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" type="button" id="theme-toggle" title="Temayı değiştir" aria-label="Temayı değiştir">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+      </button>
+      <a class="ghost-button" href="https://github.com/xshezz/xshezz-mail" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.68 5.38-5.24 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse-dot"></span> Tamamen açık kaynak · MIT lisansı</span>
+        <h1>E-postanız,<br /><span class="gradient">cam gibi berrak.</span></h1>
+        <p class="lead">
+          Gmail, Outlook, Yandex ve kendi IMAP sunucularınız tek yerde. Çok profilli, yapay zekâ destekli,
+          tamamen özelleştirilebilir. <strong>@mail.xshezz.com</strong> yerel kimliğinizle cihazınızdan e-posta gönderin.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#indir" id="hero-download">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Ücretsiz indir
+            <span class="version-chip" id="hero-version">v1.0.0</span>
+          </a>
+          <a class="button glassy" href="https://github.com/xshezz/xshezz-mail" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.68 5.38-5.24 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            Kaynak kodu
+          </a>
+        </div>
+        <div class="platform-row">
+          <span class="platform"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M3 4.5 10.5 3.4v7.9H3V4.5Zm0 15 7.5 1.1v-7.8H3v6.7Zm8.5 1.2L21.5 22V12.7h-10v8ZM11.5 3.2v8.1h10V2L11.5 3.2Z"/></svg> Windows</span>
+          <span class="platform"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2c-1.8 0-3.2 1.5-3.2 3.3 0 1 .4 1.8 1.1 2.4C7.7 8.3 6 9.8 6 12c0 1.3.5 2.4 1.4 3.2-.4.5-.6 1.2-.6 1.9 0 1.7 1.3 3 2.9 3 .7 0 1.4-.3 1.9-.7.5.4 1.1.7 1.8.7 1.6 0 2.9-1.3 2.9-3 0-.7-.2-1.4-.6-1.9.9-.8 1.4-1.9 1.4-3.2 0-2.2-1.7-3.7-3.9-4.3.7-.6 1.1-1.4 1.1-2.4C15.2 3.5 13.8 2 12 2Zm0 4.1c.7 0 1.2.6 1.2 1.2S12.7 8.5 12 8.5s-1.2-.6-1.2-1.2.5-1.2 1.2-1.2Zm-2.7 6c.8 0 1.4.6 1.4 1.4 0 .8-.6 1.4-1.4 1.4-.8 0-1.4-.6-1.4-1.4 0-.8.6-1.4 1.4-1.4Zm5.4 0c.8 0 1.4.6 1.4 1.4 0 .8-.6 1.4-1.4 1.4-.8 0-1.4-.6-1.4-1.4 0-.8.6-1.4 1.4-1.4Zm-4.6 4.4c.7 0 1.3.5 1.3 1.2 0 .9-.6 1.5-1.3 1.5-.7 0-1.3-.6-1.3-1.5 0-.7.6-1.2 1.3-1.2Zm4.6 0c.7 0 1.3.5 1.3 1.2 0 .9-.6 1.5-1.3 1.5-.7 0-1.3-.6-1.3-1.5 0-.7.6-1.2 1.3-1.2Z"/></svg> Linux</span>
+          <span class="platform"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M16.4 12.8c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-3.7ZM14.2 6.3c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.3Z"/></svg> macOS</span>
+          <span class="sep"></span>
+          <span>Windows 10+ · Ubuntu 20.04+ · macOS 11+</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="shot-frame glass">
+          <div class="shot-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="shot-title">XShezz Mail — Gelen Kutusu</span>
+          </div>
+          <img src="screens/app-dark.png" alt="XShezz Mail koyu tema ekran görüntüsü" class="hero-shot" id="hero-shot" />
+          <div class="shot-fallback" aria-hidden="true">
+            <div class="mock-side">
+              <div class="mock-brand"><img src="logo.svg" alt="" /><span>XShezz Mail</span></div>
+              <div class="mock-pill"></div><div class="mock-pill short"></div>
+              <div class="mock-folder active"><i></i><span>Gelen Kutusu</span><b>12</b></div>
+              <div class="mock-folder"><i></i><span>Yıldızlı</span></div>
+              <div class="mock-folder"><i></i><span>Gönderilenler</span></div>
+              <div class="mock-folder"><i></i><span>Arşiv</span></div>
+            </div>
+            <div class="mock-list">
+              <div class="mock-listhead"><span></span><span class="mini"></span></div>
+              <div class="mock-row unread"><span class="mock-avatar"></span><div><b></b><i></i><i class="shorter"></i></div></div>
+              <div class="mock-row"><span class="mock-avatar alt"></span><div><b></b><i></i><i class="shorter"></i></div></div>
+              <div class="mock-row unread"><span class="mock-avatar alt2"></span><div><b></b><i></i><i class="shorter"></i></div></div>
+              <div class="mock-row"><span class="mock-avatar"></span><div><b></b><i></i><i class="shorter"></i></div></div>
+              <div class="mock-row"><span class="mock-avatar alt"></span><div><b></b><i></i><i class="shorter"></i></div></div>
+            </div>
+            <div class="mock-reader">
+              <div class="mock-reader-top"></div>
+              <div class="mock-subject"></div>
+              <div class="mock-sender"><span class="mock-avatar"></span><div><b></b><i></i></div></div>
+              <div class="mock-paragraph"><i></i><i></i><i class="short"></i></div>
+              <div class="mock-paragraph"><i></i><i class="mid"></i></div>
+              <div class="mock-cta">Yanıtla</div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-update glass">
+          <span class="float-ic">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+          <div><strong>Yeni güncelleme var!</strong><small>Uygulama içinden indirin</small></div>
+          <span class="float-button">Hemen İndir</span>
+        </div>
+        <div class="float-card float-ai glass">
+          <span class="float-orb"></span>
+          <div><strong>XShezz AI</strong><small>“Spam’leri temizle”</small></div>
+          <span class="ai-done">✓ 23 taşındı</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="provider-strip" aria-label="Desteklenen sağlayıcılar">
+      <span>Bağlanan sağlayıcılar</span>
+      <div class="provider-logos">
+        <span><i style="--c:#ea4335"></i>Gmail</span>
+        <span><i style="--c:#0f6cbd"></i>Outlook</span>
+        <span><i style="--c:#fc3f1d"></i>Yandex</span>
+        <span><i style="--c:#7d4cdb"></i>iCloud</span>
+        <span><i style="--c:#6001d2"></i>Yahoo</span>
+        <span><i style="--c:#6d4aff"></i>Proton</span>
+        <span><i style="--c:#69e2d0"></i>IMAP / SMTP</span>
+      </div>
+    </section>
+
+    <section class="section" id="ozellikler">
+      <header class="section-head">
+        <span class="eyebrow">Neler var?</span>
+        <h2>Bir e-posta uygulamasından beklentinizin ötesinde.</h2>
+        <p>Her ayrıntı özelleştirilebilir; her hesap kendi profilinde yaşar. Tasarım camsı, temel ise sağlam.</p>
+      </header>
+
+      <div class="bento">
+        <article class="bento-card span-2 feature-hero">
+          <div class="bento-copy">
+            <span class="bento-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            </span>
+            <h3>Birleşik gelen kutusu, ayrı profiller</h3>
+            <p>Kişisel, iş ve deneysel hesapları tek pencerede ama birbirine karışmadan yönetin. Her profilin kendi hesapları, klasörleri ve görünümü olur.</p>
+          </div>
+          <div class="profile-stack" aria-hidden="true">
+            <div class="profile-chip glass"><span class="p-emoji" style="--pc:#8b9dff">🌌</span><div><strong>Kişisel</strong><small>3 hesap</small></div><b>12</b></div>
+            <div class="profile-chip glass active"><span class="p-emoji" style="--pc:#69e2d0">💼</span><div><strong>İş</strong><small>2 hesap</small></div><b>4</b></div>
+            <div class="profile-chip glass"><span class="p-emoji" style="--pc:#f4a5c8">🚀</span><div><strong>Deneysel</strong><small>1 hesap</small></div><b>0</b></div>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-icon teal">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>
+          </span>
+          <h3>Her sağlayıcı</h3>
+          <p>Gmail, Outlook, Yandex, iCloud, Yahoo, Proton ve özel IMAP/SMTP. Uygulama şifresiyle saniyeler içinde bağlanın.</p>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-icon pink">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>Gizlilik önce gelir</h3>
+          <p>Parolalar ve API anahtarları işletim sistemi kasasında şifrelenir. Uzak görseller varsayılan olarak engellenir.</p>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-icon amber">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          <h3>Yerel XShezz kimliği</h3>
+          <p><strong>kullanıcı@mail.xshezz.com</strong> adresinizi cihazda oluşturun; çevrimdışı taslaklar ve yerel klasörlerle çalışın.</p>
+        </article>
+
+        <article class="bento-card span-2 feature-custom">
+          <div class="bento-copy">
+            <span class="bento-icon violet">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-.6-.2-1-.5-1.4-.4-.4-.5-.8-.5-1.3 0-1.2 1-2.1 2.2-2.1H17a4 4 0 0 0 4-4C21 6.2 17 3 12 3Z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="10" r="1.2" fill="currentColor"/></svg>
+            </span>
+            <h3>Sizin gibi görünen bir uygulama</h3>
+            <p>Açık/koyu/sistem teması, vurgu rengi, cam yoğunluğu, köşe yumuşaklığı, yazı ölçeği, altı duvar kağıdı ve kendi görseliniz. Hatta uygulamanın adını ve simgesini bile değiştirin.</p>
+            <div class="theme-dots" aria-hidden="true">
+              <span style="--c:#8b9dff"></span><span style="--c:#69e2d0"></span><span style="--c:#f4a5c8"></span><span style="--c:#ffb86c"></span><span style="--c:#7dd3fc"></span><span style="--c:#c084fc"></span>
+            </div>
+          </div>
+          <div class="glass-preview" aria-hidden="true">
+            <div class="gp-card"><span></span><b></b><i></i></div>
+            <div class="gp-card small"><span></span><b></b></div>
+            <div class="gp-slider"><i></i><b></b></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section ai-section" id="ai">
+      <div class="ai-copy">
+        <span class="eyebrow"><span class="pulse-dot teal"></span> XShezz AI</span>
+        <h2>E-postalarınızı <span class="gradient">sizin yerinize</span> yöneten bir asistan.</h2>
+        <p>Özetleyin, yanıt taslağı hazırlayın, arama yapın. Dahası: doğal dille “şu göndericiden gelenleri arşivle” deyin; AI seçsin, silsin, taşısın.</p>
+        <ul class="check-list">
+          <li><span>✓</span> Anahtar gerektirmeyen <strong>yerleşik ücretsiz mod</strong> (deneysel)</li>
+          <li><span>✓</span> Kendi OpenAI / ChatGPT anahtarınızla sınırsız güç</li>
+          <li><span>✓</span> Google Gemini ve tamamen yerel Ollama desteği</li>
+          <li><span>✓</span> Komut önizlemesi: uygulamadan önce ne olacağını görün</li>
+        </ul>
+        <div class="ai-actions">
+          <a class="button glassy" href="#indir">Deneyin</a>
+          <span class="tiny-note">API anahtarları isteğe bağlıdır; cihazda şifrelenir.</span>
+        </div>
+      </div>
+      <div class="ai-visual glass">
+        <div class="ai-window-head">
+          <span class="ai-badge"><span class="ai-star">✦</span> XShezz AI</span>
+          <span class="ai-tabs"><b>Sohbet</b><i>Komut</i></span>
+          <span class="ai-close">×</span>
+        </div>
+        <div class="ai-messages">
+          <div class="ai-msg user">Bu haftaki bültenleri özetle ve gereksiz olanları ayıkla.</div>
+          <div class="ai-msg bot">
+            <strong>3 bülten buldum.</strong> İkisi bu hafta okunmamış, biri tekrar eden kampanya.
+            <div class="ai-plan">
+              <div class="ai-plan-row"><span>1</span> “Tasarım Haftası #42” → <b>Yıldızla</b></div>
+              <div class="ai-plan-row"><span>2</span> “İndirim Fırsatları” → <b>Gereksiz</b></div>
+              <div class="ai-plan-row"><span>3</span> “Haftalık özet” → <b>Arşivle</b></div>
+              <div class="ai-plan-buttons"><button type="button">Vazgeç</button><button type="button" class="go">Planı uygula</button></div>
+            </div>
+          </div>
+          <div class="ai-typing"><span></span><span></span><span></span></div>
+        </div>
+        <div class="ai-input"><span>Bir şey sorun veya komut verin…</span><b>↑</b></div>
+        <div class="ai-foot">Yerleşik ücretsiz mod · deneysel · anahtar gerekmez</div>
+      </div>
+    </section>
+
+    <section class="section panel-section" id="panel">
+      <div class="panel-visual glass">
+        <div class="panel-browser">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="panel-url">http://127.0.0.1:4377/</span>
+          <span class="panel-lock">🔒 yerel</span>
+        </div>
+        <div class="panel-body">
+          <aside>
+            <div class="panel-brand"><img src="logo.svg" alt="" /><span>XShezz</span></div>
+            <div class="panel-account active"><i style="--c:#8b9dff">A</i><div><b>ada@mail.xshezz.com</b><small>Gelen Kutusu</small></div></div>
+            <div class="panel-account"><i style="--c:#69e2d0">D</i><div><b>deniz@ornek.com</b><small>Gmail</small></div></div>
+            <div class="panel-folders">
+              <span class="on">Gelen Kutusu <b>8</b></span><span>Yıldızlı</span><span>Gönderilenler</span><span>Arşiv</span><span>Gereksiz</span>
+            </div>
+          </aside>
+          <div class="panel-list">
+            <div class="panel-row unread"><i></i><div><b>Yeni sürüm yayında</b><small>XShezz Ekibi · 2 dk</small></div></div>
+            <div class="panel-row"><i></i><div><b>Tasarım incelemesi</b><small>Deniz · 1 sa</small></div></div>
+            <div class="panel-row unread"><i></i><div><b>Fatura özeti</b><small>Muhasebe · 3 sa</small></div></div>
+            <div class="panel-row"><i></i><div><b>Hafta sonu planı</b><small>Ada · dün</small></div></div>
+          </div>
+          <div class="panel-read">
+            <div class="panel-read-head"><span>GELEN KUTUSU</span><b>Yeni sürüm yayında</b></div>
+            <div class="panel-read-lines"><i></i><i></i><i class="short"></i><i></i><i class="mid"></i></div>
+            <div class="panel-reply">Yanıtla · Tümünü yanıtla · İlet</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-copy">
+        <span class="eyebrow">Tarayıcıdan kontrol</span>
+        <h2>Aynı ağdaki her ekranda <span class="gradient">postanız yanınızda.</span></h2>
+        <p>Yerel web panelini açın; telefondan veya tabletten aynı Wi-Fi üzerinden e-postalarınızı okuyun, yanıtlayın, taşıyın. Panel internete açılmaz, belirteç olmadan erişilemez.</p>
+        <div class="mini-features">
+          <div><span>🔑</span><div><strong>Belirteç koruması</strong><small>Her istek tek kullanımlık oturum belirteciyle doğrulanır.</small></div></div>
+          <div><span>📡</span><div><strong>Yerel ağ</strong><small>İsterseniz yalnızca bu bilgisayar, isterseniz tüm ev ağı.</small></div></div>
+          <div><span>🌗</span><div><strong>Cam panel</strong><small>Uygulamayla aynı açık/koyu tema ve camsı tasarım.</small></div></div>
+        </div>
+        <a class="button glassy" href="#indir">Uygulamayı indir, paneli aç</a>
+      </div>
+    </section>
+
+    <section class="section update-section" id="guncellemeler">
+      <div class="update-copy">
+        <span class="eyebrow"><span class="pulse-dot amber"></span> Uygulama içi güncelleme</span>
+        <h2>“Yeni güncelleme var!”<br /><span class="gradient">Tek tıkla, hesaplarınız korunarak.</span></h2>
+        <p>Releases sayfasında kaybolmayın. XShezz Mail yeni sürümü kendisi bulur, uygulama içinde indirir ve kurulumu açar. Profilleriniz, hesaplarınız ve e-postalarınız yerinde kalır.</p>
+        <div class="update-steps">
+          <div><span>1</span><div><strong>Algıla</strong><small>GitHub sürümleri veya kendi manifest adresiniz.</small></div></div>
+          <div><span>2</span><div><strong>İndir</strong><small>İlerleme çubuğu, iptal ve tekrar deneme.</small></div></div>
+          <div><span>3</span><div><strong>Kur</strong><small>Kurulum açılır; uygulama yeniden başlar.</small></div></div>
+        </div>
+      </div>
+      <div class="update-widget glass">
+        <div class="uw-head">
+          <span class="uw-logo"><img src="logo.svg" alt="" /></span>
+          <div><strong>XShezz Mail</strong><small>v1.0.0 · güncel yapı</small></div>
+          <span class="uw-live" id="update-live">kontrol ediliyor…</span>
+        </div>
+        <div class="uw-banner" id="update-banner">
+          <span class="uw-orb">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+          <div class="uw-copy">
+            <strong id="uw-title">Yeni güncelleme var!</strong>
+            <small id="uw-sub">Sürüm bilgisi alınıyor…</small>
+          </div>
+          <a class="button primary small" id="uw-button" href="https://github.com/xshezz/xshezz-mail/releases/latest" target="_blank" rel="noreferrer">Hemen İndir</a>
+        </div>
+        <div class="uw-notes" id="uw-notes">
+          <span class="uw-notes-title">Sürüm notları</span>
+          <p>• Daha akıcı cam efektleri<br />• Web panelinde toplu işlemler<br />• Gmail ve Outlook için daha hızlı eşitleme</p>
+        </div>
+        <div class="uw-progress"><span></span></div>
+        <div class="uw-foot"><span>🔒 Hesaplar korunur · veriler silinmez</span><a href="https://github.com/xshezz/xshezz-mail/releases" target="_blank" rel="noreferrer">Sürüm geçmişi ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section trust-section">
+      <div class="trust-copy">
+        <span class="eyebrow">Açık kaynak, açık kartlar</span>
+        <h2>Güven, kapalı kapılar ardında değil; <span class="gradient">GitHub’da.</span></h2>
+        <p>Her satırı okuyabilir, çatallayabilir, katkı verebilirsiniz. MIT lisansıyla özgürsünüz. Yerel verileriniz sizin; hiçbir telemetri yok.</p>
+        <div class="trust-stats">
+          <div><strong>MIT</strong><small>lisans</small></div>
+          <div><strong>%100</strong><small>açık kaynak</small></div>
+          <div><strong>0</strong><small>telemetri</small></div>
+          <div><strong>3</strong><small>işletim sistemi</small></div>
+        </div>
+        <a class="button glassy" href="https://github.com/xshezz/xshezz-mail" target="_blank" rel="noreferrer">Depoyu incele ↗</a>
+      </div>
+      <div class="trust-code glass" aria-hidden="true">
+        <div class="code-head"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span>store.js</span></div>
+        <pre><code><span class="c">// Parolalar asla JSON’a yazılmaz</span>
+<span class="k">const</span> secret = safeStorage
+  .encryptString(password)
+  .toString(<span class="s">'base64'</span>);
+
+secrets[<span class="s">`account:${id}`</span>] = secret;
+<span class="c">// işletim sistemi kasası</span></code></pre>
+        <div class="trust-files">
+          <span>✓ store.js</span><span>✓ mail.js</span><span>✓ ai.js</span><span>✓ updater.js</span><span>✓ webpanel.js</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section download-section" id="indir">
+      <div class="download-card glass">
+        <div class="download-copy">
+          <img class="download-logo" src="logo.svg" alt="XShezz Mail logosu" />
+          <span class="eyebrow">Hemen başlayın</span>
+          <h2>XShezz Mail’i indirin.</h2>
+          <p>Ücretsiz, reklamsız, hesap gerektirmeyen açık kaynak. Kurulum birkaç saniye sürer; hesaplarınız cihazınızdan ayrılmaz.</p>
+          <div class="download-buttons" id="download-buttons">
+            <a class="button primary" data-os="win" href="https://github.com/xshezz/xshezz-mail/releases/latest" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 4.5 10.5 3.4v7.9H3V4.5Zm0 15 7.5 1.1v-7.8H3v6.7Zm8.5 1.2L21.5 22V12.7h-10v8ZM11.5 3.2v8.1h10V2L11.5 3.2Z"/></svg>
+              <span>Windows için indir<small id="dl-win">Kurulum · x64</small></span>
+            </a>
+            <a class="button glassy" data-os="linux" href="https://github.com/xshezz/xshezz-mail/releases/latest" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2c-1.8 0-3.2 1.5-3.2 3.3 0 1 .4 1.8 1.1 2.4C7.7 8.3 6 9.8 6 12c0 1.3.5 2.4 1.4 3.2-.4.5-.6 1.2-.6 1.9 0 1.7 1.3 3 2.9 3 .7 0 1.4-.3 1.9-.7.5.4 1.1.7 1.8.7 1.6 0 2.9-1.3 2.9-3 0-.7-.2-1.4-.6-1.9.9-.8 1.4-1.9 1.4-3.2 0-2.2-1.7-3.7-3.9-4.3.7-.6 1.1-1.4 1.1-2.4C15.2 3.5 13.8 2 12 2Zm0 4.1c.7 0 1.2.6 1.2 1.2S12.7 8.5 12 8.5s-1.2-.6-1.2-1.2.5-1.2 1.2-1.2Zm-2.7 6c.8 0 1.4.6 1.4 1.4 0 .8-.6 1.4-1.4 1.4-.8 0-1.4-.6-1.4-1.4 0-.8.6-1.4 1.4-1.4Zm5.4 0c.8 0 1.4.6 1.4 1.4 0 .8-.6 1.4-1.4 1.4-.8 0-1.4-.6-1.4-1.4 0-.8.6-1.4 1.4-1.4Zm-4.6 4.4c.7 0 1.3.5 1.3 1.2 0 .9-.6 1.5-1.3 1.5-.7 0-1.3-.6-1.3-1.5 0-.7.6-1.2 1.3-1.2Zm4.6 0c.7 0 1.3.5 1.3 1.2 0 .9-.6 1.5-1.3 1.5-.7 0-1.3-.6-1.3-1.5 0-.7.6-1.2 1.3-1.2Z"/></svg>
+              <span>Linux için indir<small id="dl-linux">AppImage · x64</small></span>
+            </a>
+            <a class="button glassy" data-os="mac" href="https://github.com/xshezz/xshezz-mail/releases/latest" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.4 12.8c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-3.7ZM14.2 6.3c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.3Z"/></svg>
+              <span>macOS için indir<small id="dl-mac">DMG · Apple Silicon</small></span>
+            </a>
+          </div>
+          <div class="download-meta">
+            <span>🔓 MIT lisansı</span><span>🧾 Kaynak kodu açık</span><span>🚫 Telemetri yok</span><span>🔄 Uygulama içi güncelleme</span>
+          </div>
+        </div>
+        <div class="download-latest glass" id="download-latest">
+          <div class="latest-head"><span>Son sürüm</span><strong id="latest-version">v1.0.0</strong></div>
+          <div class="latest-meta" id="latest-meta">GitHub Releases üzerinden yayınlanır</div>
+          <a class="latest-link" id="latest-link" href="https://github.com/xshezz/xshezz-mail/releases/latest" target="_blank" rel="noreferrer">Tüm sürümler ve checksum’lar ↗</a>
+          <div class="latest-divider"></div>
+          <div class="latest-alt">
+            <span>Alternatif kurulum</span>
+            <button type="button" id="copy-clone">git clone https://github.com/xshezz/xshezz-mail</button>
+            <small>veya <code>npm install && npm start</code></small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="sss">
+      <header class="section-head">
+        <span class="eyebrow">Merak edilenler</span>
+        <h2>Kısa yanıtlar.</h2>
+      </header>
+      <div class="faq-grid">
+        <details open>
+          <summary>Gerçekten ücretsiz mi?</summary>
+          <p>Evet. Uygulama MIT lisansıyla açık kaynak olarak yayınlanır; ücret, reklam veya hesap aboneliği yoktur. Yapay zekâ için kendi API anahtarınızı kullanırsanız sağlayıcı ücreti size aittir. Anahtarsız ücretsiz mod deneyseldir.</p>
+        </details>
+        <details>
+          <summary>@mail.xshezz.com adresim gerçekten e-posta gönderebilir mi?</summary>
+          <p>Bu adresler cihazda saklanan yerel kimliklerdir; çevrimdışı taslak ve klasör yönetimi için idealdir. Dünyaya teslim için kendi alan adınızın MX/SMTP altyapısını yapılandırmanız ya da uygulamada bir Gmail/Outlook hesabı bağlamanız gerekir. Uygulama bunu açıkça belirtir, sizi yanıltmaz.</p>
+        </details>
+        <details>
+          <summary>Verilerim nerede saklanıyor?</summary>
+          <p>Windows’ta <code>%APPDATA%\XShezz Mail</code>, Linux’ta yapılandırma dizini altında. Hesaplar yeniden kurulumda korunur. Parolalar ve API anahtarları işletim sistemi kasasında (safeStorage) şifrelenir; düz metin JSON’a yazılmaz.</p>
+        </details>
+        <details>
+          <summary>Güncelleme hesaplarımı siler mi?</summary>
+          <p>Hayır. Kurulum, veri klasörüne dokunmaz. Güncelleme sonrası uygulama hesaplarınız ve profillerinizle yeniden açılır. Yine de önemli veriler için Gizlilik sekmesinden dışa aktarma yapabilirsiniz (parolalar hariç).</p>
+        </details>
+        <details>
+          <summary>Hangi AI sağlayıcıları var?</summary>
+          <p>Yerleşik ücretsiz mod (Pollinations, deneysel), OpenAI/ChatGPT, Google Gemini ve yerel Ollama. Anahtar gerektiren seçeneklerin yanında her zaman ücretsiz seçenek sunulur. Ayarlardan geçiş yapabilirsiniz.</p>
+        </details>
+        <details>
+          <summary>Web paneli güvenli mi?</summary>
+          <p>Panel yalnızca bu bilgisayarda çalışır ve internete kapalıdır. İsterseniz aynı ağa açabilirsiniz. Her API çağrısı erişim belirteci ister; belirteci ayarlardan yenileyebilirsiniz. Güvenmediğiniz ağlarda yerel ağ seçeneğini kapalı tutun.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="logo.svg" alt="" width="42" height="42" />
+      <div><strong>XShezz Mail</strong><span>Cam gibi berrak, açık kaynak e-posta.</span></div>
+    </div>
+    <div class="footer-cols">
+      <div><strong>Ürün</strong><a href="#ozellikler">Özellikler</a><a href="#ai">Yapay Zekâ</a><a href="#panel">Web Paneli</a><a href="#indir">İndir</a></div>
+      <div><strong>Kaynak</strong><a href="https://github.com/xshezz/xshezz-mail" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/xshezz/xshezz-mail/releases" target="_blank" rel="noreferrer">Sürümler</a><a href="https://github.com/xshezz/xshezz-mail/issues" target="_blank" rel="noreferrer">Sorunlar</a><a href="https://github.com/xshezz/xshezz-mail/blob/main/LICENSE" target="_blank" rel="noreferrer">Lisans</a></div>
+      <div><strong>Topluluk</strong><a href="https://github.com/xshezz" target="_blank" rel="noreferrer">@xshezz</a><a href="mailto:mail@xshezz.com">mail@xshezz.com</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 xshezz · MIT Lisansı</span>
+      <span>Electron · ImapFlow · Nodemailer · Mailparser ile yapıldı</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+  <script src="site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2904 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>XShezz Mail — Web Paneli</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#070a13" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131833'/%3E%3Cpath d='M20 20 44 44M44 20 20 44' stroke='%238b9dff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    /* ============================================================
+       XShezz Mail — yerel web paneli (tek dosya, dış bağımlılık yok)
+       ============================================================ */
+    :root {
+      --font: "Segoe UI Variable", "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", Consolas, "SFMono-Regular", monospace;
+      --accent: #8b9dff;
+      --accent-2: #69e2d0;
+      --accent-3: #f4a5c8;
+      --radius: 18px;
+      --ease: cubic-bezier(0.22, 0.8, 0.26, 1);
+      --topbar-h: 62px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #070a13;
+      --bg2: #0b1020;
+      --fg: #eef1fb;
+      --fg-soft: #c6cde4;
+      --fg-muted: #8e98b5;
+      --fg-faint: #67718e;
+      --glass: rgba(19, 24, 43, 0.55);
+      --glass-strong: rgba(17, 22, 40, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --surface-active: rgba(139, 157, 255, 0.14);
+      --line: rgba(255, 255, 255, 0.075);
+      --field: rgba(6, 9, 19, 0.44);
+      --shadow: 0 26px 70px -30px rgba(2, 5, 14, 0.8);
+      --row-unread: rgba(139, 157, 255, 0.07);
+      --row-hover: rgba(255, 255, 255, 0.05);
+      --reader-bg: rgba(9, 12, 24, 0.62);
+      --danger: #ff7b8a;
+      --ok: #5ee0b5;
+      --warn: #ffca6b;
+      --code: rgba(255, 255, 255, 0.07);
+      --glow-1: rgba(116, 138, 255, 0.3);
+      --glow-2: rgba(70, 210, 190, 0.16);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #e9edf7;
+      --bg2: #f6f8fe;
+      --fg: #131b32;
+      --fg-soft: #333d5c;
+      --fg-muted: #5d6784;
+      --fg-faint: #8790a9;
+      --glass: rgba(255, 255, 255, 0.64);
+      --glass-strong: rgba(255, 255, 255, 0.94);
+      --border: rgba(255, 255, 255, 0.95);
+      --border-strong: rgba(22, 31, 56, 0.12);
+      --surface: rgba(255, 255, 255, 0.55);
+      --surface-hover: rgba(255, 255, 255, 0.85);
+      --surface-active: rgba(108, 128, 246, 0.14);
+      --line: rgba(22, 31, 56, 0.08);
+      --field: rgba(255, 255, 255, 0.72);
+      --shadow: 0 26px 60px -32px rgba(31, 44, 92, 0.38);
+      --row-unread: rgba(108, 128, 246, 0.09);
+      --row-hover: rgba(108, 128, 246, 0.05);
+      --reader-bg: rgba(255, 255, 255, 0.58);
+      --danger: #d8455a;
+      --ok: #0e9f79;
+      --warn: #b97a14;
+      --code: rgba(19, 27, 50, 0.06);
+      --glow-1: rgba(118, 138, 255, 0.26);
+      --glow-2: rgba(50, 200, 180, 0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { border: 0; background: none; cursor: pointer; }
+    a { color: var(--accent); text-decoration: none; }
+    img { max-width: 100%; }
+    ::selection { background: rgba(139, 157, 255, 0.35); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(140, 150, 180, 0.3);
+      border-radius: 8px;
+      border: 3px solid transparent;
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(140, 150, 180, 0.5); background-clip: padding-box; border: 3px solid transparent; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 640px at 6% -8%, var(--glow-1), transparent 62%),
+        radial-gradient(760px 560px at 100% 8%, var(--glow-2), transparent 60%),
+        linear-gradient(155deg, var(--bg), var(--bg2) 52%, var(--bg));
+    }
+    .ambient::before,
+    .ambient::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.5;
+    }
+    .ambient::before {
+      width: 44vw; height: 44vw; left: -16vw; top: -18vw;
+      background: radial-gradient(circle, var(--glow-1), transparent 68%);
+    }
+    .ambient::after {
+      width: 40vw; height: 40vw; right: -14vw; bottom: -16vw;
+      background: radial-gradient(circle, var(--glow-2), transparent 68%);
+    }
+
+    .ic { width: 18px; height: 18px; display: inline-block; flex: none; }
+    .ic.sm { width: 15px; height: 15px; }
+    .ic.lg { width: 22px; height: 22px; }
+    .spin { animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
+
+    /* ---------- Butonlar ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg-soft);
+      font-size: 0.8rem;
+      font-weight: 650;
+      white-space: nowrap;
+      transition: background 0.16s, color 0.16s, border-color 0.16s, transform 0.12s;
+    }
+    .btn:hover { background: var(--surface-hover); color: var(--fg); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; pointer-events: none; }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 62%, var(--accent-2)));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--accent) 80%, transparent);
+    }
+    .btn.primary:hover { filter: brightness(1.07); }
+    .btn.ghost { background: transparent; border-color: transparent; }
+    .btn.ghost:hover { background: var(--surface-hover); }
+    .btn.danger { color: var(--danger); }
+    .btn.danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+    .btn.sm { min-height: 31px; padding: 0 10px; font-size: 0.72rem; border-radius: 8px; }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      color: var(--fg-muted);
+      border: 1px solid transparent;
+      transition: background 0.16s, color 0.16s, border-color 0.16s;
+      flex: none;
+    }
+    .icon-btn:hover { background: var(--surface); color: var(--fg); border-color: var(--border); }
+    .icon-btn.active { background: var(--surface-active); color: var(--accent); }
+    .icon-btn.danger:hover { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
+
+    .field {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--field);
+      color: var(--fg);
+      font-size: 0.83rem;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .field::placeholder { color: var(--fg-faint); }
+    .field:focus { outline: none; border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+    textarea.field { resize: vertical; min-height: 120px; line-height: 1.65; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 750;
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      flex: none;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 0.63rem;
+      font-weight: 650;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+      white-space: nowrap;
+    }
+    .pill.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 24%, transparent); background: color-mix(in srgb, var(--ok) 9%, transparent); }
+    .pill.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 24%, transparent); background: color-mix(in srgb, var(--warn) 9%, transparent); }
+
+    /* ---------- Giriş ---------- */
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      animation: fade 0.3s var(--ease);
+    }
+    .gate-card {
+      width: min(420px, 100%);
+      padding: 30px;
+      border-radius: 24px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(30px);
+      backdrop-filter: blur(30px);
+    }
+    .gate-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.28), transparent 45%),
+        linear-gradient(140deg, #2a3a86, #131a3a 55%, #241d4f);
+      box-shadow: 0 10px 24px -12px rgba(80, 100, 220, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+      color: #dfe5ff;
+    }
+    .gate-brand div { display: flex; flex-direction: column; line-height: 1.25; }
+    .gate-brand strong { font-size: 1.02rem; font-weight: 760; letter-spacing: -0.02em; }
+    .gate-brand small { font-size: 0.68rem; color: var(--fg-faint); }
+    .gate h1 { font-size: 1.42rem; letter-spacing: -0.03em; font-weight: 780; margin-bottom: 6px; }
+    .gate .lead { font-size: 0.81rem; color: var(--fg-muted); line-height: 1.6; margin-bottom: 18px; }
+    .gate .field { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.02em; }
+    .gate .btn.primary { width: 100%; min-height: 42px; margin-top: 12px; }
+    .gate-note {
+      display: flex;
+      gap: 9px;
+      margin-top: 18px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--fg-faint);
+      line-height: 1.55;
+    }
+    .gate-note svg { color: var(--accent); margin-top: 1px; }
+    .gate-error {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--danger);
+      min-height: 1.1em;
+    }
+    .gate-theme { position: absolute; top: 18px; right: 18px; }
+
+    /* ---------- Uygulama iskeleti ---------- */
+    .app { display: flex; flex-direction: column; height: 100%; animation: fade 0.3s var(--ease); }
+
+    .topbar {
+      height: var(--topbar-h);
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--glass) 75%, transparent);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(22px) saturate(150%);
+      position: relative;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding-right: 6px;
+    }
+    .brand .logo-mark { width: 34px; height: 34px; border-radius: 10px; }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+    .brand-copy strong { font-size: 0.88rem; font-weight: 760; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-copy small { font-size: 0.6rem; color: var(--fg-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+    .topbar .spacer { flex: 1; }
+    .topbar-account {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px 5px 6px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--fg-muted);
+      max-width: 260px;
+      min-width: 0;
+    }
+    .topbar-account .avatar { width: 24px; height: 24px; border-radius: 8px; font-size: 0.6rem; }
+    .topbar-account span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar .btn.compose span { display: none; }
+
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 244px 348px minmax(0, 1fr);
+    }
+
+    /* ---------- Kenar çubuğu ---------- */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-right: 1px solid var(--line);
+      background: color-mix(in srgb, var(--glass) 40%, transparent);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+    .side-scroll { flex: 1; overflow-y: auto; padding: 14px 10px; }
+    .side-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 8px 6px;
+      font-size: 0.6rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+    }
+    .side-label button { width: 24px; height: 24px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; color: var(--fg-faint); }
+    .side-label button:hover { background: var(--surface); color: var(--fg); }
+    .side-divider { height: 1px; background: var(--line); margin: 12px 8px; }
+
+    .account-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      text-align: left;
+      transition: background 0.16s;
+      min-width: 0;
+    }
+    .account-btn:hover { background: var(--surface); }
+    .account-btn.active { background: var(--surface-active); }
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 750;
+      color: #fff;
+      flex: none;
+      background: linear-gradient(140deg, color-mix(in srgb, var(--c, #8b9dff) 80%, #fff 12%), color-mix(in srgb, var(--c, #8b9dff) 52%, #0b1020));
+      box-shadow: 0 4px 10px -5px color-mix(in srgb, var(--c, #8b9dff) 60%, transparent);
+    }
+    .account-btn .avatar { width: 28px; height: 28px; border-radius: 8px; font-size: 0.64rem; }
+    .account-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+    .account-meta strong { font-size: 0.74rem; font-weight: 640; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .account-meta small { font-size: 0.6rem; color: var(--fg-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .local-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); flex: none; margin-left: auto; }
+
+    .folder-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      color: var(--fg-muted);
+      font-size: 0.76rem;
+      font-weight: 560;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+      min-width: 0;
+    }
+    .folder-btn:hover { background: var(--surface); color: var(--fg); }
+    .folder-btn.active { background: var(--surface-active); color: var(--fg); font-weight: 650; }
+    .folder-btn.active .ic { color: var(--accent); }
+    .folder-btn .ic { width: 16px; height: 16px; color: var(--fg-faint); }
+    .folder-btn span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .folder-btn .badge { background: transparent; color: var(--fg-faint); padding: 0 4px; min-width: 0; }
+    .folder-btn.active .badge, .folder-btn .badge.unread { color: var(--accent); }
+    .folder-btn.flagged .ic { color: var(--warn); }
+
+    .side-foot {
+      flex: none;
+      padding: 10px 14px 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.62rem;
+      color: var(--fg-faint);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .side-foot .row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .side-foot .row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .side-foot .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); flex: none; }
+    .side-foot a { color: var(--fg-muted); font-weight: 600; }
+    .side-foot a:hover { color: var(--accent); }
+
+    /* ---------- Liste ---------- */
+    .list-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-right: 1px solid var(--line);
+      background: color-mix(in srgb, var(--glass) 26%, transparent);
+      position: relative;
+    }
+    .list-head { flex: none; padding: 12px 12px 9px; border-bottom: 1px solid var(--line); }
+    .list-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+    .list-title-row h2 { font-size: 0.98rem; font-weight: 750; letter-spacing: -0.02em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .list-title-row .count { font-size: 0.66rem; color: var(--fg-faint); font-weight: 600; white-space: nowrap; }
+    .list-title-row .spacer { flex: 1; }
+    .search-wrap { position: relative; }
+    .search-wrap .ic { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--fg-faint); width: 15px; height: 15px; pointer-events: none; }
+    .search-wrap input { padding-left: 32px; min-height: 35px; font-size: 0.76rem; border-radius: 9px; }
+    .list-tools { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-bottom: 1px solid var(--line); flex: none; min-height: 43px; }
+    .select-all { display: inline-flex; align-items: center; gap: 7px; font-size: 0.68rem; color: var(--fg-faint); font-weight: 600; cursor: pointer; user-select: none; }
+    .check {
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--field);
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      flex: none;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .check::before {
+      content: "";
+      width: 8px;
+      height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translate(1px, -1px) scale(0);
+      transition: transform 0.14s var(--ease);
+    }
+    .check:checked { background: var(--accent); border-color: var(--accent); }
+    .check:checked::before { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+    .bulkbar { display: flex; align-items: center; gap: 2px; flex: 1; animation: rise 0.16s var(--ease); overflow-x: auto; scrollbar-width: none; }
+    .bulkbar::-webkit-scrollbar { display: none; }
+    .bulkbar .sep { width: 1px; height: 18px; background: var(--line); margin: 0 3px; flex: none; }
+    .bulkbar .icon-btn { width: 29px; height: 29px; border-radius: 8px; flex: none; }
+    .bulkbar .icon-btn .ic { width: 16px; height: 16px; }
+    .bulkbar .pill { flex: none; }
+    .list-hint { margin-left: auto; font-size: 0.63rem; color: var(--fg-faint); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+    .mail-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+    .mail-row {
+      display: flex;
+      gap: 9px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      position: relative;
+      transition: background 0.14s;
+      align-items: flex-start;
+    }
+    .mail-row:hover { background: var(--row-hover); }
+    .mail-row.selected { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+    .mail-row.active { background: var(--surface-active); }
+    .mail-row.active::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--accent);
+    }
+    .mail-row.unread { background: var(--row-unread); }
+    .mail-row.unread:hover { background: color-mix(in srgb, var(--accent) 11%, transparent); }
+    .mail-row .check { margin-top: 8px; }
+    .mail-row .avatar { width: 32px; height: 32px; border-radius: 10px; margin-top: 1px; }
+    .mail-main { flex: 1; min-width: 0; }
+    .mail-top { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+    .mail-from { font-size: 0.765rem; font-weight: 600; color: var(--fg-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mail-row.unread .mail-from { color: var(--fg); font-weight: 720; }
+    .mail-date { margin-left: auto; font-size: 0.62rem; color: var(--fg-faint); white-space: nowrap; flex: none; }
+    .mail-subject { font-size: 0.755rem; color: var(--fg-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .mail-row.unread .mail-subject { color: var(--fg); font-weight: 650; }
+    .mail-preview { font-size: 0.68rem; color: var(--fg-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .mail-marks { display: flex; align-items: center; gap: 3px; margin-top: 3px; }
+    .mail-marks .ic { width: 13px; height: 13px; color: var(--fg-faint); }
+    .mail-marks .star-on { color: var(--warn); }
+    .mail-marks .unread-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-right: 2px; }
+    .row-star {
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 7px; color: var(--fg-faint); flex: none; margin-top: 0;
+      opacity: 0;
+      transition: opacity 0.14s, background 0.14s, color 0.14s;
+    }
+    .mail-row:hover .row-star, .row-star.on { opacity: 1; }
+    .row-star:hover { background: var(--surface-hover); color: var(--warn); }
+    .row-star.on { color: var(--warn); }
+    .row-star .ic { width: 15px; height: 15px; }
+
+    .list-foot { flex: none; padding: 9px; border-top: 1px solid var(--line); display: flex; gap: 7px; justify-content: center; }
+    .list-foot .btn { width: 100%; font-size: 0.72rem; }
+
+    .skeleton-row { display: flex; gap: 9px; padding: 12px; border-bottom: 1px solid var(--line); }
+    .sk {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border-radius: 6px;
+    }
+    .sk::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      animation: shimmer 1.4s infinite;
+    }
+    .skeleton-row .sk.av { width: 32px; height: 32px; border-radius: 10px; flex: none; }
+    .skeleton-row .sk-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+    .sk.l1 { width: 44%; height: 8px; }
+    .sk.l2 { width: 78%; height: 7px; }
+    .sk.l3 { width: 62%; height: 6px; }
+
+    .empty {
+      padding: 44px 22px;
+      text-align: center;
+      color: var(--fg-faint);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .empty .empty-ic {
+      width: 58px; height: 58px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+      margin-bottom: 4px;
+    }
+    .empty strong { color: var(--fg-soft); font-size: 0.85rem; font-weight: 650; }
+    .empty p { font-size: 0.73rem; line-height: 1.6; max-width: 270px; }
+    .empty .btn { margin-top: 8px; }
+    .empty.error .empty-ic { color: var(--danger); }
+    .empty.error strong { color: var(--fg); }
+
+    /* ---------- Okuyucu ---------- */
+    .reader {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: var(--reader-bg);
+      position: relative;
+    }
+    .reader-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 30px;
+      text-align: center;
+      color: var(--fg-faint);
+    }
+    .reader-empty .big-orb {
+      width: 78px; height: 78px;
+      border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.18), transparent 45%),
+        linear-gradient(140deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--accent-2) 18%, transparent));
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+      color: var(--fg-soft);
+      margin-bottom: 4px;
+    }
+    .reader-empty strong { color: var(--fg-soft); font-size: 0.94rem; font-weight: 650; }
+    .reader-empty p { font-size: 0.76rem; line-height: 1.65; max-width: 300px; }
+    .reader-empty .kbd-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    kbd {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg-faint);
+    }
+
+    .reader-view { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: rise 0.2s var(--ease); }
+    .reader-toolbar {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--glass) 35%, transparent);
+    }
+    .reader-toolbar .spacer { flex: 1; }
+    .reader-toolbar .pill { margin-left: 4px; }
+    .reader-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+    .reader-head { padding: 18px 22px 14px; }
+    .reader-subject { font-size: clamp(1.05rem, 2vw, 1.34rem); line-height: 1.32; font-weight: 770; letter-spacing: -0.025em; margin-bottom: 13px; overflow-wrap: anywhere; }
+    .reader-meta { display: flex; align-items: flex-start; gap: 10px; }
+    .reader-meta .avatar { width: 38px; height: 38px; border-radius: 12px; font-size: 0.85rem; }
+    .reader-meta-main { flex: 1; min-width: 0; }
+    .reader-meta-line { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; line-height: 1.4; }
+    .reader-meta-line strong { font-size: 0.83rem; font-weight: 680; }
+    .reader-meta-line .addr { font-size: 0.68rem; color: var(--fg-faint); overflow-wrap: anywhere; }
+    .reader-meta-sub { font-size: 0.66rem; color: var(--fg-faint); margin-top: 2px; overflow-wrap: anywhere; }
+    .reader-meta-sub b { color: var(--fg-muted); font-weight: 600; }
+    .reader-date { font-size: 0.66rem; color: var(--fg-faint); white-space: nowrap; margin-left: auto; padding-left: 8px; }
+
+    .notice {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 22px 12px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--warn) 9%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warn) 22%, transparent);
+      font-size: 0.72rem;
+      color: var(--fg-muted);
+    }
+    .notice .ic { color: var(--warn); }
+    .notice .btn { margin-left: auto; }
+    .notice.offline { background: color-mix(in srgb, var(--danger) 8%, transparent); border-color: color-mix(in srgb, var(--danger) 22%, transparent); }
+    .notice.offline .ic { color: var(--danger); }
+
+    .reader-body {
+      margin: 0 22px;
+      border-radius: 13px;
+      background: #fff;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 160px;
+    }
+    html[data-theme="dark"] .reader-body { background: #f7f8fc; }
+    .reader-body iframe { display: block; width: 100%; border: 0; min-height: 160px; background: #fff; }
+
+    .attachments { padding: 12px 22px 0; display: flex; flex-wrap: wrap; gap: 7px; }
+    .attach {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.68rem;
+      color: var(--fg-muted);
+      max-width: 260px;
+    }
+    .attach .ic { color: var(--accent); width: 14px; height: 14px; }
+    .attach span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .attach small { color: var(--fg-faint); white-space: nowrap; }
+    .attach-note { font-size: 0.62rem; color: var(--fg-faint); padding: 5px 22px 0; }
+
+    .reader-foot {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-top: 1px solid var(--line);
+      background: color-mix(in srgb, var(--glass) 35%, transparent);
+      flex-wrap: wrap;
+    }
+    .reader-foot .spacer { flex: 1; }
+    .reader-foot .btn { min-height: 33px; font-size: 0.73rem; }
+
+    /* ---------- Beste ---------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(4, 7, 15, 0.48);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      animation: fade 0.18s var(--ease);
+    }
+    .modal-card {
+      width: min(620px, 100%);
+      max-height: min(88vh, 720px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 22px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(32px);
+      backdrop-filter: blur(32px);
+      overflow: hidden;
+      animation: rise 0.22s var(--ease);
+    }
+    .modal-head { display: flex; align-items: center; gap: 9px; padding: 14px 16px; border-bottom: 1px solid var(--line); flex: none; }
+    .modal-head h2 { font-size: 0.95rem; font-weight: 740; letter-spacing: -0.02em; }
+    .modal-head .spacer { flex: 1; }
+    .modal-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
+    .form-row { display: flex; flex-direction: column; gap: 5px; }
+    .form-row > label { font-size: 0.67rem; font-weight: 650; color: var(--fg-muted); letter-spacing: 0.02em; }
+    .form-line { display: flex; align-items: center; gap: 8px; }
+    .form-line .field { flex: 1; }
+    .cc-toggle { font-size: 0.66rem; font-weight: 650; color: var(--fg-faint); padding: 4px 8px; border-radius: 6px; }
+    .cc-toggle:hover { background: var(--surface); color: var(--fg); }
+    .modal-foot {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .modal-foot .spacer { flex: 1; }
+    .send-state { font-size: 0.68rem; color: var(--fg-faint); }
+    .send-state.error { color: var(--danger); }
+    .send-state.ok { color: var(--ok); }
+
+    /* ---------- AI ---------- */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      width: min(400px, 100vw);
+      display: flex;
+      flex-direction: column;
+      background: var(--glass-strong);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(30px) saturate(150%);
+      backdrop-filter: blur(30px) saturate(150%);
+      transform: translateX(104%);
+      transition: transform 0.28s var(--ease);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { flex: none; display: flex; align-items: center; gap: 9px; padding: 13px 14px; border-bottom: 1px solid var(--line); }
+    .ai-orb {
+      width: 34px; height: 34px;
+      border-radius: 11px;
+      flex: none;
+      position: relative;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.55), transparent 42%),
+        linear-gradient(140deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 20px -9px color-mix(in srgb, var(--accent) 70%, transparent);
+    }
+    .ai-orb::after {
+      content: "✦";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      color: #fff;
+      font-size: 0.85rem;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+    .drawer-head div { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+    .drawer-head strong { font-size: 0.82rem; font-weight: 720; }
+    .drawer-head small { font-size: 0.63rem; color: var(--fg-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .drawer-head .spacer { flex: 1; }
+    .ai-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 9px; overscroll-behavior: contain; }
+    .ai-bubble {
+      max-width: 88%;
+      padding: 9px 12px;
+      border-radius: 13px;
+      font-size: 0.77rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      animation: rise 0.18s var(--ease);
+    }
+    .ai-bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 64%, var(--accent-2)));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .ai-bubble.bot {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg-soft);
+      border-bottom-left-radius: 4px;
+    }
+    .ai-bubble.error { border-color: color-mix(in srgb, var(--danger) 30%, transparent); color: var(--danger); }
+    .ai-bubble.typing { display: inline-flex; gap: 4px; align-items: center; padding: 11px 12px; }
+    .ai-bubble.typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--fg-faint); animation: blink 1.2s infinite; }
+    .ai-bubble.typing i:nth-child(2) { animation-delay: 0.15s; }
+    .ai-bubble.typing i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes blink { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+    .ai-quick { flex: none; display: flex; gap: 6px; flex-wrap: wrap; padding: 0 14px 9px; }
+    .ai-quick button {
+      font-size: 0.65rem;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+    }
+    .ai-quick button:hover { background: var(--surface-hover); color: var(--fg); }
+    .ai-compose { flex: none; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+    .ai-compose .box { display: flex; align-items: flex-end; gap: 7px; padding: 7px 7px 7px 11px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--field); }
+    .ai-compose textarea {
+      flex: 1;
+      border: 0;
+      background: none;
+      resize: none;
+      outline: none;
+      min-height: 24px;
+      max-height: 130px;
+      font-size: 0.77rem;
+      line-height: 1.5;
+      padding: 4px 0;
+    }
+    .ai-compose .send {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      flex: none;
+    }
+    .ai-compose .send:disabled { opacity: 0.45; }
+    .ai-foot { font-size: 0.59rem; color: var(--fg-faint); text-align: center; margin-top: 7px; }
+
+    /* ---------- Katmanlar / mobil ---------- */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 44;
+      background: rgba(4, 7, 15, 0.5);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      animation: fade 0.18s;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 16px);
+      z-index: 200;
+      max-width: calc(100vw - 32px);
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      font-size: 0.75rem;
+      color: var(--fg-soft);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s var(--ease);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.error { color: var(--danger); }
+    .toast.ok { color: var(--ok); }
+    .mobile-only { display: none; }
+
+    @media (max-width: 1100px) {
+      .workspace { grid-template-columns: 224px 320px minmax(0, 1fr); }
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 250px minmax(0, 1fr); }
+      .reader {
+        position: fixed;
+        top: var(--topbar-h);
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 40;
+        transform: translateX(102%);
+        transition: transform 0.26s var(--ease);
+        box-shadow: var(--shadow);
+      }
+      .reader.open { transform: translateX(0); }
+      .reader-empty { display: none; }
+      .reader-mobile-back { display: inline-flex !important; }
+      .sidebar {
+        position: fixed;
+        top: var(--topbar-h);
+        bottom: 0;
+        left: 0;
+        z-index: 46;
+        width: 260px;
+        transform: translateX(-104%);
+        transition: transform 0.26s var(--ease);
+        background: var(--glass-strong);
+        box-shadow: var(--shadow);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-only { display: inline-flex; }
+      .topbar-account { display: none; }
+    }
+
+    @media (min-width: 961px) {
+      .reader-mobile-back { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      :root { --topbar-h: 56px; }
+      .topbar { padding: 0 9px; gap: 5px; }
+      .brand-copy { display: none; }
+      .topbar .btn.compose { min-height: 34px; padding: 0 10px; }
+      .topbar .btn.compose span { display: inline; }
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .list-pane { border-right: 0; }
+      .mail-list { padding-bottom: 8px; }
+      .reader-head { padding: 14px 14px 11px; }
+      .reader-body, .notice { margin-left: 14px; margin-right: 14px; }
+      .attachments { padding-left: 14px; padding-right: 14px; }
+      .attach-note { padding-left: 14px; }
+      .modal { padding: 10px; align-items: flex-end; }
+      .modal-card { border-radius: 20px 20px 14px 14px; max-height: 92vh; }
+      .reader-toolbar { padding: 7px 8px; }
+      .reader-toolbar .btn span { display: none; }
+      .reader-foot { padding: 8px 10px; }
+      .reader-foot .btn span { display: none; }
+      .drawer { width: 100vw; }
+      .gate-card { padding: 22px; border-radius: 20px; }
+      .toast { bottom: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <!-- ================= Giriş kapısı ================= -->
+  <div class="gate" id="gate">
+    <button class="icon-btn gate-theme" type="button" id="gate-theme" title="Temayı değiştir" aria-label="Temayı değiştir">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+    </button>
+    <form class="gate-card" id="gate-form" autocomplete="off">
+      <div class="gate-brand">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>
+        </span>
+        <div>
+          <strong>XShezz Mail</strong>
+          <small>Yerel web paneli</small>
+        </div>
+      </div>
+      <h1>Web paneline bağlan</h1>
+      <p class="lead">Telefonunuzdan veya aynı ağdaki başka bir cihazdan e-postalarınıza erişin. Bunun için masaüstü uygulamasının size verdiği erişim belirtecini girin.</p>
+      <label class="sr-only" for="token-input">Erişim belirteci</label>
+      <input class="field" id="token-input" type="password" placeholder="Erişim belirteci" autocomplete="off" spellcheck="false" />
+      <div class="gate-error" id="gate-error" role="alert"></div>
+      <button class="btn primary" type="submit" id="gate-submit">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg>
+        Bağlan
+      </button>
+      <div class="gate-note">
+        <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>Belirteci masaüstü uygulamasında <strong>Ayarlar → Web Paneli</strong> bölümünden kopyalayabilirsiniz. Panel yalnızca yerel ağda çalışır; internete açılmaz.</span>
+      </div>
+    </form>
+  </div>
+
+  <!-- ================= Uygulama ================= -->
+  <div class="app hidden" id="app">
+    <header class="topbar">
+      <button class="icon-btn mobile-only" type="button" id="btn-menu" title="Hesaplar ve klasörler" aria-label="Menüyü aç">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="brand">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>
+        </span>
+        <div class="brand-copy">
+          <strong>XShezz Mail</strong>
+          <small>Yerel web paneli</small>
+        </div>
+      </div>
+      <div class="topbar-account" id="topbar-account">
+        <span class="avatar" id="topbar-avatar">A</span>
+        <span id="topbar-email">—</span>
+      </div>
+      <div class="spacer"></div>
+      <button class="icon-btn" type="button" id="btn-refresh" title="Yenile" aria-label="Yenile">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
+      <button class="btn primary compose" type="button" id="btn-compose" title="Yeni e-posta (C)">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Yeni</span>
+      </button>
+      <button class="icon-btn" type="button" id="btn-ai" title="XShezz AI" aria-label="XShezz AI">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="btn-theme" title="Temayı değiştir" aria-label="Temayı değiştir">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="btn-lock" title="Kilitle" aria-label="Kilitle">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </button>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar" aria-label="Hesaplar ve klasörler">
+        <div class="side-scroll">
+          <div class="side-label"><span>Hesaplar</span></div>
+          <div id="accounts"></div>
+          <div class="side-divider"></div>
+          <div class="side-label">
+            <span>Klasörler</span>
+            <button type="button" id="btn-folders-refresh" title="Klasörleri yenile" aria-label="Klasörleri yenile">
+              <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+            </button>
+          </div>
+          <div id="folders"></div>
+        </div>
+        <div class="side-foot">
+          <div class="row"><span class="dot" id="panel-dot"></span><span id="panel-status">Yerel panel çalışıyor</span></div>
+          <div class="row"><span id="panel-url">127.0.0.1</span></div>
+          <div class="row"><span>Uygulama sürümü <b id="panel-version">—</b></span></div>
+        </div>
+      </aside>
+
+      <section class="list-pane" aria-label="E-posta listesi">
+        <div class="list-head">
+          <div class="list-title-row">
+            <h2 id="folder-title">Gelen Kutusu</h2>
+            <span class="count" id="folder-count"></span>
+            <span class="spacer"></span>
+            <button class="icon-btn" type="button" id="btn-list-refresh" title="Listeyi yenile" aria-label="Listeyi yenile">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+            </button>
+          </div>
+          <div class="search-wrap">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="field" id="search" type="search" placeholder="Bu klasörde ara…" autocomplete="off" />
+          </div>
+        </div>
+        <div class="list-tools">
+          <label class="select-all" id="select-all-wrap">
+            <input type="checkbox" class="check" id="select-all" />
+            <span>Tümü</span>
+          </label>
+          <div class="bulkbar hidden" id="bulkbar">
+            <span class="pill" id="bulk-count">0 seçili</span>
+            <span class="sep"></span>
+            <button class="icon-btn" type="button" data-bulk="read" title="Okundu işaretle" aria-label="Okundu işaretle">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9 6 9-6"/><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-bulk="unread" title="Okunmadı işaretle" aria-label="Okunmadı işaretle">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-bulk="flag" title="Yıldızla" aria-label="Yıldızla">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-bulk="archive" title="Arşivle" aria-label="Arşivle">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-bulk="spam" title="Gereksiz" aria-label="Gereksiz">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z"/><path d="M12 8v4M12 16h.01"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-bulk="trash" title="Çöp kutusuna taşı" aria-label="Çöp kutusuna taşı">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+            </button>
+            <button class="icon-btn danger" type="button" data-bulk="delete" title="Kalıcı sil" aria-label="Kalıcı sil">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <button class="icon-btn hidden" type="button" id="btn-mark-all" title="Tümünü okundu işaretle" aria-label="Tümünü okundu işaretle">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 13 4 4L17 7"/><path d="m12 15 1.5 1.5L21 9"/></svg>
+          </button>
+          <span class="list-hint" id="list-hint"></span>
+        </div>
+        <div class="mail-list" id="mail-list" role="list" aria-label="E-postalar"></div>
+        <div class="list-foot hidden" id="list-foot">
+          <button class="btn danger hidden" type="button" id="btn-empty-trash">Çöp kutusunu boşalt</button>
+          <button class="btn" type="button" id="btn-load-more">Daha fazla yükle</button>
+        </div>
+      </section>
+
+      <section class="reader" id="reader" aria-label="E-posta okuyucu">
+        <div class="reader-empty" id="reader-empty">
+          <span class="big-orb">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+          </span>
+          <strong>Bir e-posta seçin</strong>
+          <p>Soldaki listeden bir ileti açın. Okundu, yıldız, arşiv, gereksiz ve çöp işlemlerini buradan yapabilirsiniz.</p>
+          <div class="kbd-row"><kbd>J</kbd><kbd>K</kbd> gezin · <kbd>C</kbd> yeni · <kbd>R</kbd> yanıtla</div>
+        </div>
+        <div class="reader-view hidden" id="reader-view">
+          <div class="reader-toolbar">
+            <button class="icon-btn reader-mobile-back" type="button" id="btn-reader-back" title="Listeye dön" aria-label="Listeye dön">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+            <button class="icon-btn" type="button" id="btn-reader-archive" title="Arşivle" aria-label="Arşivle">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+            </button>
+            <button class="icon-btn" type="button" id="btn-reader-spam" title="Gereksiz olarak işaretle" aria-label="Gereksiz">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z"/><path d="M12 8v4M12 16h.01"/></svg>
+            </button>
+            <button class="icon-btn danger" type="button" id="btn-reader-trash" title="Çöp kutusuna taşı" aria-label="Çöp kutusuna taşı">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+            </button>
+            <button class="icon-btn" type="button" id="btn-reader-unread" title="Okunmadı olarak işaretle" aria-label="Okunmadı olarak işaretle">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </button>
+            <div class="spacer"></div>
+            <button class="icon-btn" type="button" id="btn-reader-flag" title="Yıldızla" aria-label="Yıldızla">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            </button>
+            <button class="icon-btn" type="button" id="btn-reader-images" title="Uzak görselleri göster" aria-label="Görselleri göster">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 4 3 3-2 4 3"/></svg>
+            </button>
+            <button class="icon-btn" type="button" id="btn-reader-close" title="Kapat (Esc)" aria-label="Kapat">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="reader-scroll" id="reader-scroll">
+            <div class="reader-head">
+              <h1 class="reader-subject" id="reader-subject">—</h1>
+              <div class="reader-meta">
+                <span class="avatar" id="reader-avatar">?</span>
+                <div class="reader-meta-main">
+                  <div class="reader-meta-line">
+                    <strong id="reader-from-name">—</strong>
+                    <span class="addr" id="reader-from-addr"></span>
+                  </div>
+                  <div class="reader-meta-sub" id="reader-to"></div>
+                </div>
+                <span class="reader-date" id="reader-date"></span>
+              </div>
+            </div>
+            <div class="notice offline hidden" id="reader-offline">
+              <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M12 13l4-4M12 13 8 9"/><path d="M5 18h14"/></svg>
+              <span id="reader-offline-text">Çevrimdışı önbellekten gösteriliyor.</span>
+            </div>
+            <div class="notice hidden" id="reader-images-notice">
+              <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 4 3 3-2 4 3"/></svg>
+              <span>Uzak görseller gizlilik için engellendi.</span>
+              <button class="btn sm" type="button" id="btn-show-images">Görselleri göster</button>
+            </div>
+            <div class="reader-body" id="reader-body"></div>
+            <div class="attachments hidden" id="reader-attachments"></div>
+            <div class="attach-note hidden" id="reader-attach-note">Ekleri indirmek için masaüstü uygulamasını kullanın.</div>
+            <div style="height:18px"></div>
+          </div>
+          <div class="reader-foot">
+            <button class="btn primary" type="button" id="btn-reply" title="Yanıtla (R)">
+              <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17l-5-5 5-5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></svg>
+              <span>Yanıtla</span>
+            </button>
+            <button class="btn" type="button" id="btn-forward" title="İlet">
+              <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17l5-5-5-5"/><path d="M20 12H10a6 6 0 0 0-6 6v1"/></svg>
+              <span>İlet</span>
+            </button>
+            <div class="spacer"></div>
+            <button class="btn ghost danger" type="button" id="btn-reader-delete" title="Kalıcı sil">
+              <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+              <span>Sil</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= Beste ================= -->
+  <div class="modal hidden" id="compose" role="dialog" aria-modal="true" aria-labelledby="compose-title">
+    <form class="modal-card" id="compose-form" autocomplete="off">
+      <div class="modal-head">
+        <span class="ai-orb" aria-hidden="true" style="width:28px;height:28px;border-radius:9px"></span>
+        <h2 id="compose-title">Yeni e-posta</h2>
+        <div class="spacer"></div>
+        <span class="pill" id="compose-account">—</span>
+        <button class="icon-btn" type="button" id="compose-close" title="Kapat" aria-label="Kapat">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="compose-to">Alıcı</label>
+          <input class="field" id="compose-to" type="text" placeholder="ornek@site.com, ikinci@site.com" />
+        </div>
+        <div class="form-line" style="justify-content:flex-end">
+          <button class="cc-toggle" type="button" id="compose-cc-toggle">Cc / Bcc ekle</button>
+        </div>
+        <div class="form-row hidden" id="compose-cc-row">
+          <label for="compose-cc">Cc</label>
+          <input class="field" id="compose-cc" type="text" placeholder="bilgi@site.com" />
+        </div>
+        <div class="form-row hidden" id="compose-bcc-row">
+          <label for="compose-bcc">Bcc</label>
+          <input class="field" id="compose-bcc" type="text" placeholder="gizli@site.com" />
+        </div>
+        <div class="form-row">
+          <label for="compose-subject">Konu</label>
+          <input class="field" id="compose-subject" type="text" placeholder="Konu" maxlength="500" />
+        </div>
+        <div class="form-row">
+          <label for="compose-body">Mesaj</label>
+          <textarea class="field" id="compose-body" placeholder="Mesajınızı yazın…" style="min-height:200px"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="send-state" id="compose-state"></span>
+        <div class="spacer"></div>
+        <span style="font-size:.61rem;color:var(--fg-faint)">Ekler masaüstü uygulamasında</span>
+        <button class="btn" type="button" id="compose-cancel">Vazgeç</button>
+        <button class="btn primary" type="submit" id="compose-send">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5 21 3Z"/></svg>
+          Gönder
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ================= AI ================= -->
+  <aside class="drawer" id="ai-drawer" aria-label="XShezz AI" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="ai-orb" aria-hidden="true"></span>
+      <div>
+        <strong>XShezz AI</strong>
+        <small id="ai-provider">Yerleşik ücretsiz mod</small>
+      </div>
+      <div class="spacer"></div>
+      <button class="icon-btn" type="button" id="ai-clear" title="Sohbeti temizle" aria-label="Sohbeti temizle">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="ai-close" title="Kapat" aria-label="Kapat">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="ai-messages" id="ai-messages">
+      <div class="ai-bubble bot">Merhaba! E-postalarınızı özetleyebilir, yanıt taslağı hazırlayabilir veya aradığınızı bulmanıza yardım edebilirim. Toplu işlemler için iletileri seçip üstteki düğmeleri kullanın.</div>
+    </div>
+    <div class="ai-quick">
+      <button type="button" data-prompt="Gelen kutusundaki son e-postaları kısaca özetle.">Gelen kutusunu özetle</button>
+      <button type="button" data-prompt="Bu iletiye kısa ve nazik bir yanıt taslağı yaz.">Yanıt taslağı</button>
+      <button type="button" data-prompt="Gereksiz e-postaları nasıl temizleyebilirim?">Spam ipuçları</button>
+    </div>
+    <div class="ai-compose">
+      <div class="box">
+        <textarea id="ai-input" rows="1" placeholder="Bir şey sorun…"></textarea>
+        <button class="send" type="button" id="ai-send" title="Gönder" aria-label="Gönder">
+          <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </button>
+      </div>
+      <div class="ai-foot">Yanıtlar seçili AI sağlayıcısıyla üretilir. API anahtarları cihazda şifrelenir.</div>
+    </div>
+  </aside>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  /* ============================================================
+     XShezz Mail — web paneli istemcisi
+     ============================================================ */
+'use strict';
+
+/* ---------- Kısayollar ---------- */
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const TOKEN_KEY = 'xshezz.panel.token';
+const THEME_KEY = 'xshezz.panel.theme';
+const ACCOUNT_KEY = 'xshezz.panel.account';
+
+const FOLDER_LABELS = {
+  inbox: 'Gelen Kutusu',
+  flagged: 'Yıldızlı',
+  drafts: 'Taslaklar',
+  sent: 'Gönderilenler',
+  archive: 'Arşiv',
+  spam: 'Gereksiz',
+  trash: 'Çöp Kutusu',
+  custom: ''
+};
+const FOLDER_ORDER = { inbox: 0, flagged: 1, drafts: 2, sent: 3, archive: 4, spam: 5, trash: 6, custom: 7 };
+const FOLDER_ICONS = { inbox: 'inbox', flagged: 'star', drafts: 'file', sent: 'send', archive: 'archive', spam: 'shield', trash: 'trash', custom: 'folder' };
+const MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+const PALETTE = ['#8b9dff', '#69e2d0', '#f4a5c8', '#ffb86c', '#7dd3fc', '#c084fc', '#f28f8f', '#8fd694'];
+
+const ICON_PATHS = {
+  inbox: '<path d="M4 5h16v14H4z"/><path d="M4 13h4l2 3h4l2-3h4"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/>',
+  send: '<path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5 21 3Z"/>',
+  file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/>',
+  archive: '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+  shield: '<path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z"/><path d="M12 8v4M12 16h.01"/>',
+  trash: '<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  paperclip: '<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 6"/>',
+  alert: '<path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17h.01"/>',
+  refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 4 3 3-2 4 3"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>'
+};
+
+function ico(name, cls = 'ic') {
+  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name] || ''}</svg>`;
+}
+
+function starIco(on, cls = 'ic') {
+  return `<svg class="${cls}" viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>`;
+}
+
+/* ---------- Yardımcılar ---------- */
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+function storageGet(key) {
+  try { return localStorage.getItem(key) || ''; } catch { return ''; }
+}
+
+function storageSet(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* yoksay */ }
+}
+
+function storageRemove(key) {
+  try { localStorage.removeItem(key); } catch { /* yoksay */ }
+}
+
+function safeColor(value) {
+  const text = String(value || '');
+  return /^#[0-9a-f]{3,8}$/i.test(text) ? text : '#8b9dff';
+}
+
+function initial(name) {
+  const text = String(name || '?').trim();
+  if (!text) return '?';
+  return Array.from(text)[0].toUpperCase();
+}
+
+function colorFor(seed) {
+  const text = String(seed || '');
+  let hash = 0;
+  for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+  return PALETTE[hash % PALETTE.length];
+}
+
+function formatBytes(bytes) {
+  const size = Number(bytes) || 0;
+  if (size < 1024) return size + ' B';
+  if (size < 1024 * 1024) return (size / 1024).toFixed(size < 10240 ? 1 : 0) + ' KB';
+  return (size / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function parseDate(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function listDate(value) {
+  const date = parseDate(value);
+  if (!date) return '';
+  const now = new Date();
+  const sameDay = date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth() && date.getDate() === now.getDate();
+  if (sameDay) return String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
+  if (date.getFullYear() === now.getFullYear()) return `${date.getDate()} ${MONTHS[date.getMonth()]}`;
+  return `${String(date.getDate()).padStart(2, '0')}.${String(date.getMonth() + 1).padStart(2, '0')}.${date.getFullYear()}`;
+}
+
+function fullDate(value) {
+  const date = parseDate(value);
+  if (!date) return '';
+  try {
+    return date.toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short' });
+  } catch {
+    return date.toLocaleString();
+  }
+}
+
+function senderOf(message) {
+  const first = Array.isArray(message && message.from) ? message.from[0] : null;
+  const name = first && (first.name || first.address) ? String(first.name || first.address) : 'Bilinmeyen gönderen';
+  const address = first && first.address ? String(first.address) : '';
+  return { name, address };
+}
+
+function addressLine(list) {
+  return (Array.isArray(list) ? list : [])
+    .map((item) => (item && item.name ? `${item.name} <${item.address || ''}>` : (item && item.address) || ''))
+    .filter(Boolean)
+    .join(', ');
+}
+
+function toast(message, kind = '') {
+  const node = $('#toast');
+  if (!node) return;
+  node.textContent = message;
+  node.className = 'toast show ' + kind;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => {
+    node.className = 'toast';
+  }, 3200);
+}
+
+function setGateBusy(busy) {
+  const button = $('#gate-submit');
+  if (!button) return;
+  button.disabled = busy;
+  button.innerHTML = busy
+    ? `<svg class="ic spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg> Bağlanıyor…`
+    : `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg> Bağlan`;
+}
+
+/* ---------- Durum ---------- */
+
+const state = {
+  token: '',
+  connected: false,
+  boot: null,
+  accounts: [],
+  account: '',
+  folders: [],
+  folder: '',
+  folderInfo: null,
+  messages: [],
+  total: 0,
+  limit: 60,
+  selected: new Set(),
+  activeUid: '',
+  message: null,
+  allowImages: false,
+  query: '',
+  offline: false,
+  loading: false,
+  aiMessages: [],
+  aiBusy: false,
+  loadSeq: 0,
+  msgSeq: 0,
+  composeMode: 'new'
+};
+
+class UnauthorizedError extends Error {}
+
+/* ---------- API ---------- */
+
+async function api(path, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (state.token) headers.Authorization = 'Bearer ' + state.token;
+  if (options.body !== undefined && options.body !== null) headers['Content-Type'] = 'application/json';
+  let response;
+  try {
+    response = await fetch(path, { ...options, headers, cache: 'no-store' });
+  } catch {
+    throw new Error('Sunucuya ulaşılamadı. Masaüstü uygulaması açık mı?');
+  }
+  let data = {};
+  try { data = await response.json(); } catch { /* JSON olmayan yanıt */ }
+  if (response.status === 401) {
+    if (state.connected) lock('Erişim belirteci geçersiz veya süresi dolmuş. Yeniden bağlanın.');
+    throw new UnauthorizedError((data && data.error) || 'Yetkisiz istek.');
+  }
+  if (!response.ok || (data && data.ok === false)) {
+    throw new Error((data && data.error) || `İstek başarısız (HTTP ${response.status}).`);
+  }
+  return data;
+}
+
+/* ---------- Tema ---------- */
+
+const SUN_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3"/></svg>';
+const MOON_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>';
+
+function applyTheme(mode) {
+  const theme = mode === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  const meta = $('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#e9edf7' : '#070a13');
+  for (const id of ['btn-theme', 'gate-theme']) {
+    const button = document.getElementById(id);
+    if (button) button.innerHTML = theme === 'dark' ? SUN_ICON : MOON_ICON;
+  }
+}
+
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  storageSet(THEME_KEY, next);
+}
+
+/* ---------- Giriş ---------- */
+
+function tokenFromUrl() {
+  let url;
+  try { url = new URL(window.location.href); } catch { return ''; }
+  const token = url.searchParams.get('token');
+  if (!token) return '';
+  url.searchParams.delete('token');
+  const clean = url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + url.hash;
+  try { history.replaceState(null, '', clean); } catch { /* yoksay */ }
+  return token;
+}
+
+function showGate(message = '') {
+  state.connected = false;
+  const app = $('#app');
+  const gate = $('#gate');
+  if (app) app.classList.add('hidden');
+  if (gate) gate.classList.remove('hidden');
+  if (app) app.setAttribute('aria-hidden', 'true');
+  if (gate) gate.setAttribute('aria-hidden', 'false');
+  const error = $('#gate-error');
+  if (error) error.textContent = message;
+  const input = $('#token-input');
+  if (input) {
+    input.value = state.token || '';
+    setTimeout(() => { try { input.focus(); } catch { /* yoksay */ } }, 80);
+  }
+}
+
+function lock(message = '') {
+  storageRemove(TOKEN_KEY);
+  state.token = '';
+  state.connected = false;
+  state.boot = null;
+  state.accounts = [];
+  state.account = '';
+  state.folders = [];
+  state.folder = '';
+  state.folderInfo = null;
+  state.messages = [];
+  state.total = 0;
+  state.selected.clear();
+  state.activeUid = '';
+  state.message = null;
+  state.aiMessages = [];
+  state.aiBusy = false;
+  $('#ai-drawer')?.classList.remove('open');
+  closeSidebar();
+  showGate(message || 'Panel kilitlendi. Devam etmek için erişim belirtecini girin.');
+}
+
+async function connect(token) {
+  if (!token) {
+    const error = $('#gate-error');
+    if (error) error.textContent = 'Lütfen erişim belirtecini girin.';
+    return;
+  }
+  state.token = token;
+  setGateBusy(true);
+  const error = $('#gate-error');
+  if (error) error.textContent = '';
+  try {
+    const data = await api('/api/bootstrap');
+    state.boot = data;
+    state.accounts = Array.isArray(data.accounts) ? data.accounts : [];
+    state.connected = true;
+    state.token = token;
+    storageSet(TOKEN_KEY, token);
+    $('#gate')?.classList.add('hidden');
+    $('#app')?.classList.remove('hidden');
+    $('#gate')?.setAttribute('aria-hidden', 'true');
+    $('#app')?.setAttribute('aria-hidden', 'false');
+    if (!storageGet(THEME_KEY)) {
+      const mode = data.settings && data.settings.theme && data.settings.theme.mode;
+      if (mode === 'light' || mode === 'dark') applyTheme(mode);
+    }
+    const version = $('#panel-version');
+    if (version) version.textContent = 'v' + (data.version || '1.0.0');
+    const url = $('#panel-url');
+    if (url && data.webPanel && data.webPanel.url) url.textContent = data.webPanel.url.replace(/\/$/, '');
+    const provider = $('#ai-provider');
+    if (provider && data.ai) {
+      const model = data.ai.model ? ' · ' + data.ai.model : '';
+      provider.textContent = (data.ai.label || 'XShezz AI') + model + (data.ai.provider === 'free' ? ' · deneysel' : '');
+    }
+    renderAccounts();
+    await chooseAccount();
+  } catch (err) {
+    if (err instanceof UnauthorizedError || err.code === 401) {
+      state.token = '';
+      storageRemove(TOKEN_KEY);
+      showGate('Erişim belirteci geçersiz. Masaüstü uygulamasındaki güncel belirteci kullanın.');
+    } else {
+      showGate(err.message || 'Bağlantı kurulamadı.');
+    }
+  } finally {
+    setGateBusy(false);
+  }
+}
+
+/* ---------- Hesaplar ve klasörler ---------- */
+
+function currentAccount() {
+  return state.accounts.find((account) => account.id === state.account) || null;
+}
+
+async function chooseAccount() {
+  if (!state.accounts.length) {
+    $('#accounts').innerHTML =
+      '<div class="empty" style="padding:18px 8px">' +
+      `<span class="empty-ic" style="width:42px;height:42px;border-radius:13px">${ico('mail', 'ic')}</span>` +
+      '<strong>Hesap yok</strong><p>Masaüstü uygulamasından bir hesap ekleyin; burada otomatik görünsün.</p></div>';
+    $('#folders').innerHTML = '';
+    $('#folder-title').textContent = 'Hesap yok';
+    $('#folder-count').textContent = '';
+    renderEmptyList('Henüz bir hesap bağlı değil.', 'XShezz Mail masaüstü uygulamasını açıp Gmail, Outlook, Yandex veya kendi IMAP hesabınızı ekleyin.', 'mail');
+    return;
+  }
+  let accountId = storageGet(ACCOUNT_KEY);
+  if (!state.accounts.some((account) => account.id === accountId)) {
+    const active = state.boot && state.boot.activeProfileId;
+    const preferred = state.accounts.find((account) => account.profileId === active) || state.accounts[0];
+    accountId = preferred.id;
+  }
+  await selectAccount(accountId);
+}
+
+function renderAccounts() {
+  const host = $('#accounts');
+  if (!host) return;
+  host.innerHTML = state.accounts.map((account) => {
+    const name = account.name || account.email || 'Hesap';
+    const active = account.id === state.account;
+    return `<button class="account-btn${active ? ' active' : ''}" type="button" data-account="${esc(account.id)}" title="${esc(account.email)}" aria-pressed="${active}">
+      <span class="avatar" style="--c:${safeColor(account.color)}">${esc(initial(name))}</span>
+      <span class="account-meta"><strong>${esc(name)}</strong><small>${esc(account.email)}</small></span>
+      ${account.local ? '<span class="local-dot" title="Yerel hesap"></span>' : ''}
+    </button>`;
+  }).join('');
+  const account = currentAccount();
+  const topEmail = $('#topbar-email');
+  const topAvatar = $('#topbar-avatar');
+  const topWrap = $('#topbar-account');
+  if (topEmail) topEmail.textContent = account ? account.email : '—';
+  if (topAvatar) {
+    topAvatar.textContent = account ? initial(account.name || account.email) : '?';
+    topAvatar.style.setProperty('--c', safeColor(account && account.color));
+  }
+  if (topWrap) topWrap.classList.toggle('hidden', !account);
+}
+
+function sortFolders(folders) {
+  return [...folders].sort((a, b) => {
+    const order = (FOLDER_ORDER[a.kind] ?? 7) - (FOLDER_ORDER[b.kind] ?? 7);
+    if (order !== 0) return order;
+    return String(a.name || a.path).localeCompare(String(b.name || b.path), 'tr');
+  });
+}
+
+function folderLabel(folder) {
+  if (!folder) return '';
+  if (folder.kind && FOLDER_LABELS[folder.kind]) return FOLDER_LABELS[folder.kind];
+  return folder.name || folder.path || '';
+}
+
+function renderFolders(loading = false) {
+  const host = $('#folders');
+  if (!host) return;
+  if (loading) {
+    host.innerHTML = '<div style="padding:8px;font-size:.7rem;color:var(--fg-faint)">Klasörler yükleniyor…</div>';
+    return;
+  }
+  if (!state.folders.length) {
+    host.innerHTML = '<div style="padding:8px;font-size:.7rem;color:var(--fg-faint)">Klasör bulunamadı.</div>';
+    return;
+  }
+  host.innerHTML = state.folders.map((folder) => {
+    const active = folder.path === state.folder;
+    const unread = Number(folder.unseen) || 0;
+    const total = Number(folder.total) || 0;
+    const count = unread > 0 ? unread : total;
+    return `<button class="folder-btn${active ? ' active' : ''}${folder.kind === 'flagged' ? ' flagged' : ''}" type="button" data-folder="${esc(folder.path)}" title="${esc(folder.path)}" aria-current="${active ? 'page' : 'false'}">
+      ${ico(FOLDER_ICONS[folder.kind] || 'folder')}
+      <span>${esc(folderLabel(folder))}</span>
+      ${count ? `<span class="badge${unread > 0 ? ' unread' : ''}">${count}</span>` : ''}
+    </button>`;
+  }).join('');
+}
+
+async function selectAccount(accountId) {
+  if (!accountId || state.account === accountId && state.loading) return;
+  state.account = accountId;
+  state.folder = '';
+  state.folderInfo = null;
+  state.folders = [];
+  state.messages = [];
+  state.total = 0;
+  state.selected.clear();
+  state.activeUid = '';
+  state.message = null;
+  state.query = '';
+  const search = $('#search');
+  if (search) search.value = '';
+  storageSet(ACCOUNT_KEY, accountId);
+  renderAccounts();
+  closeReader();
+  closeSidebar();
+  renderFolders(true);
+  renderEmptyList('Klasörler yükleniyor…', 'Hesabınıza bağlanılıyor.', 'refresh');
+  try {
+    const data = await api('/api/folders?account=' + encodeURIComponent(accountId));
+    if (state.account !== accountId) return;
+    state.folders = sortFolders(Array.isArray(data.folders) ? data.folders : []);
+    renderFolders();
+    const saved = storageGet('xshezz.panel.folder.' + accountId);
+    let folder = state.folders.find((item) => item.path === saved);
+    if (!folder) folder = state.folders.find((item) => item.kind === 'inbox') || state.folders[0];
+    if (!folder) {
+      state.folder = '';
+      renderEmptyList('Klasör bulunamadı.', 'Bu hesapta erişilebilir bir posta klasörü yok.', 'folder');
+      return;
+    }
+    await selectFolder(folder.path);
+  } catch (err) {
+    if (state.account !== accountId) return;
+    renderFolders();
+    renderListError(err, true);
+  }
+}
+
+async function refreshFolders() {
+  if (!state.account) return;
+  const accountId = state.account;
+  try {
+    const data = await api('/api/folders?account=' + encodeURIComponent(accountId));
+    if (state.account !== accountId) return;
+    state.folders = sortFolders(Array.isArray(data.folders) ? data.folders : []);
+    const match = state.folders.find((folder) => folder.path === state.folder);
+    if (match) state.folderInfo = match;
+    renderFolders();
+    renderFolderHeader();
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+async function selectFolder(path) {
+  if (!path) return;
+  const folder = state.folders.find((item) => item.path === path);
+  if (!folder) return;
+  state.folder = path;
+  state.folderInfo = folder;
+  state.limit = 60;
+  state.selected.clear();
+  state.query = '';
+  const search = $('#search');
+  if (search) search.value = '';
+  state.activeUid = '';
+  state.message = null;
+  closeReader();
+  closeSidebar();
+  storageSet('xshezz.panel.folder.' + state.account, path);
+  renderFolders();
+  renderFolderHeader();
+  await loadMessages();
+}
+
+function renderFolderHeader() {
+  const folder = state.folderInfo;
+  const title = $('#folder-title');
+  const count = $('#folder-count');
+  const hint = $('#list-hint');
+  if (title) title.textContent = folder ? folderLabel(folder) : 'Posta';
+  if (count) count.textContent = folder ? String(Number(folder.total) || state.total || '') : '';
+  const markAll = $('#btn-mark-all');
+  const unseen = folder ? Number(folder.unseen) || 0 : 0;
+  if (markAll) markAll.classList.toggle('hidden', !(unseen > 0) || !state.messages.length);
+  const emptyTrash = $('#btn-empty-trash');
+  if (emptyTrash) {
+    const isTrash = folder && folder.kind === 'trash';
+    emptyTrash.classList.toggle('hidden', !isTrash);
+    emptyTrash.disabled = !(Number(folder.total) > 0);
+  }
+  if (hint && !state.selected.size) {
+    const unread = state.messages.filter((message) => !message.seen).length;
+    const offline = state.offline ? ' · çevrimdışı önbellek' : '';
+    hint.textContent = state.messages.length
+      ? `${state.messages.length}/${state.total} ileti${unread ? ` · ${unread} okunmamış` : ''}${offline}`
+      : '';
+  }
+  updateActionAvailability();
+}
+
+function updateActionAvailability() {
+  const isTrash = state.folderInfo && state.folderInfo.kind === 'trash';
+  const deleteBulk = $('[data-bulk="delete"]');
+  if (deleteBulk) deleteBulk.classList.toggle('hidden', !isTrash);
+  const readerDelete = $('#btn-reader-delete');
+  if (readerDelete) readerDelete.classList.toggle('hidden', !isTrash);
+  const readerTrash = $('#btn-reader-trash');
+  if (readerTrash) {
+    readerTrash.title = isTrash ? 'Kalıcı sil' : 'Çöp kutusuna taşı';
+    readerTrash.setAttribute('aria-label', readerTrash.title);
+  }
+  const bulkTrash = $('[data-bulk="trash"]');
+  if (bulkTrash) bulkTrash.title = isTrash ? 'Kalıcı sil' : 'Çöp kutusuna taşı';
+}
+
+/* ---------- İleti listesi ---------- */
+
+function normalizeMessage(message) {
+  return {
+    ...message,
+    uid: String(message.uid),
+    subject: message.subject || '(Konu yok)',
+    from: Array.isArray(message.from) ? message.from : [],
+    to: Array.isArray(message.to) ? message.to : [],
+    seen: Boolean(message.seen),
+    flagged: Boolean(message.flagged),
+    hasAttachments: Boolean(message.hasAttachments),
+    preview: message.preview || ''
+  };
+}
+
+function renderSkeleton() {
+  const host = $('#mail-list');
+  if (!host) return;
+  host.innerHTML = Array.from({ length: 6 }).map(() =>
+    '<div class="skeleton-row" aria-hidden="true"><span class="sk av"></span><div class="sk-lines"><span class="sk l1"></span><span class="sk l2"></span><span class="sk l3"></span></div></div>'
+  ).join('');
+  const foot = $('#list-foot');
+  if (foot) foot.classList.add('hidden');
+}
+
+function renderEmptyList(title, text, iconName = 'inbox') {
+  const host = $('#mail-list');
+  if (!host) return;
+  host.innerHTML = `<div class="empty">
+    <span class="empty-ic">${ico(iconName, 'ic lg')}</span>
+    <strong>${esc(title)}</strong>
+    <p>${esc(text || '')}</p>
+  </div>`;
+  const foot = $('#list-foot');
+  if (foot) foot.classList.add('hidden');
+}
+
+function renderListError(err, folders = false) {
+  const host = $('#mail-list');
+  if (!host) return;
+  host.innerHTML = `<div class="empty error">
+    <span class="empty-ic">${ico('alert', 'ic lg')}</span>
+    <strong>${folders ? 'Hesaba bağlanılamadı' : 'İletiler yüklenemedi'}</strong>
+    <p>${esc(err && err.message ? err.message : 'Bilinmeyen hata')}</p>
+    <button class="btn" type="button" data-retry="${folders ? 'folders' : 'messages'}">${ico('refresh', 'ic sm')} Tekrar dene</button>
+  </div>`;
+  const foot = $('#list-foot');
+  if (foot) foot.classList.add('hidden');
+}
+
+async function loadMessages() {
+  if (!state.account || !state.folder) return;
+  const seq = ++state.loadSeq;
+  const accountId = state.account;
+  const folder = state.folder;
+  state.loading = true;
+  renderSkeleton();
+  try {
+    const params = new URLSearchParams({ account: accountId, folder, limit: String(state.limit) });
+    const data = await api('/api/messages?' + params.toString());
+    if (seq !== state.loadSeq || state.account !== accountId || state.folder !== folder) return;
+    state.messages = (Array.isArray(data.messages) ? data.messages : []).map(normalizeMessage);
+    state.total = Number(data.total) || state.messages.length;
+    state.offline = Boolean(data.offline);
+    const folderInfo = state.folders.find((item) => item.path === folder);
+    if (folderInfo) {
+      folderInfo.total = state.total;
+      state.folderInfo = folderInfo;
+    }
+    state.selected.clear();
+    const activeExists = state.messages.some((message) => message.uid === state.activeUid);
+    if (!activeExists && state.activeUid) closeReader();
+    renderMessages();
+    renderFolderHeader();
+    renderListFoot();
+  } catch (err) {
+    if (seq !== state.loadSeq) return;
+    state.loading = false;
+    renderListError(err, false);
+    const foot = $('#list-foot');
+    if (foot) foot.classList.add('hidden');
+    return;
+  }
+  state.loading = false;
+}
+
+function filteredMessages() {
+  if (!state.query) return state.messages;
+  const query = state.query.toLocaleLowerCase('tr');
+  return state.messages.filter((message) => {
+    const sender = senderOf(message);
+    const haystack = `${message.subject} ${sender.name} ${sender.address} ${message.preview}`.toLocaleLowerCase('tr');
+    return haystack.includes(query);
+  });
+}
+
+function renderMessages(options = {}) {
+  const host = $('#mail-list');
+  if (!host) return;
+  const messages = filteredMessages();
+  if (!messages.length) {
+    if (state.query) {
+      renderEmptyList('Sonuç bulunamadı', `“${state.query}” aramasıyla eşleşen ileti yok.`, 'mail');
+    } else {
+      renderEmptyList(
+        state.offline ? 'Çevrimdışı görünüm boş' : 'Burası şimdilik sessiz',
+        state.offline ? 'Bu klasörün önbelleğinde ileti yok.' : 'Bu klasörde e-posta bulunmuyor.',
+        'inbox'
+      );
+    }
+    return;
+  }
+  const scrollTop = options.preserve ? host.scrollTop : 0;
+  host.innerHTML = messages.map((message) => {
+    const sender = senderOf(message);
+    const selected = state.selected.has(message.uid);
+    const active = message.uid === state.activeUid;
+    const color = message.from && message.from[0] && message.from[0].address ? colorFor(message.from[0].address) : colorFor(sender.name);
+    return `<article class="mail-row${message.seen ? '' : ' unread'}${selected ? ' selected' : ''}${active ? ' active' : ''}" role="listitem" data-uid="${esc(message.uid)}" tabindex="0">
+      <input class="check" type="checkbox" data-select="${esc(message.uid)}" ${selected ? 'checked' : ''} aria-label="${esc(sender.name)} iletisini seç" />
+      <span class="avatar" style="--c:${color}" aria-hidden="true">${esc(initial(sender.name))}</span>
+      <div class="mail-main">
+        <div class="mail-top"><span class="mail-from">${esc(sender.name)}</span><span class="mail-date">${esc(listDate(message.date))}</span></div>
+        <div class="mail-subject">${esc(message.subject)}</div>
+        <div class="mail-preview">${esc(message.preview)}</div>
+        <div class="mail-marks">
+          ${message.seen ? '' : '<span class="unread-dot"></span>'}
+          ${message.hasAttachments ? ico('paperclip', 'ic') : ''}
+          ${message.answered ? '<span title="Yanıtlandı">↩</span>' : ''}
+        </div>
+      </div>
+      <button class="row-star${message.flagged ? ' on' : ''}" type="button" data-star="${esc(message.uid)}" title="${message.flagged ? 'Yıldızı kaldır' : 'Yıldızla'}" aria-label="${message.flagged ? 'Yıldızı kaldır' : 'Yıldızla'}" aria-pressed="${message.flagged}">
+        ${starIco(message.flagged, 'ic')}
+      </button>
+    </article>`;
+  }).join('');
+  if (state.query) {
+    const hint = $('#list-hint');
+    if (hint) hint.textContent = `${messages.length} sonuç`;
+  }
+  syncSelectAll();
+  host.scrollTop = scrollTop;
+}
+
+function renderListFoot() {
+  const foot = $('#list-foot');
+  const loadMore = $('#btn-load-more');
+  const emptyTrash = $('#btn-empty-trash');
+  if (!foot) return;
+  const hasMore = state.messages.length < state.total && state.limit < 300 && !state.query;
+  const trash = state.folderInfo && state.folderInfo.kind === 'trash';
+  if (loadMore) loadMore.classList.toggle('hidden', !hasMore);
+  if (emptyTrash) emptyTrash.classList.toggle('hidden', !trash);
+  foot.classList.toggle('hidden', !hasMore && !trash);
+}
+
+function syncSelectAll() {
+  const box = $('#select-all');
+  if (!box) return;
+  const visible = filteredMessages();
+  const selectedVisible = visible.filter((message) => state.selected.has(message.uid)).length;
+  box.checked = visible.length > 0 && selectedVisible === visible.length;
+  box.indeterminate = selectedVisible > 0 && selectedVisible < visible.length;
+}
+
+function updateSelectionUI() {
+  const count = state.selected.size;
+  const bar = $('#bulkbar');
+  if (bar) bar.classList.toggle('hidden', count === 0);
+  const label = $('#bulk-count');
+  if (label) label.textContent = count + ' seçili';
+  const hint = $('#list-hint');
+  if (hint) {
+    if (count) hint.textContent = 'Seçilenlere işlem uygula';
+    else {
+      const unread = state.messages.filter((message) => !message.seen).length;
+      hint.textContent = state.messages.length
+        ? `${state.messages.length}/${state.total} ileti${unread ? ` · ${unread} okunmamış` : ''}${state.offline ? ' · çevrimdışı önbellek' : ''}`
+        : '';
+    }
+  }
+  syncSelectAll();
+  $$('#mail-list .mail-row').forEach((row) => {
+    const selected = state.selected.has(row.dataset.uid);
+    row.classList.toggle('selected', selected);
+    const box = $('.check', row);
+    if (box) box.checked = selected;
+  });
+}
+
+/* ---------- İşlemler ---------- */
+
+function localUpdateFlags(uids, action) {
+  const ids = new Set(uids.map(String));
+  let unseenDelta = 0;
+  for (const message of state.messages) {
+    if (!ids.has(message.uid)) continue;
+    if (action === 'read' && !message.seen) { message.seen = true; unseenDelta -= 1; }
+    if (action === 'unread' && message.seen) { message.seen = false; unseenDelta += 1; }
+    if (action === 'flag') message.flagged = true;
+    if (action === 'unflag') message.flagged = false;
+  }
+  if (state.message && ids.has(String(state.message.uid))) {
+    if (action === 'read') state.message.seen = true;
+    if (action === 'unread') state.message.seen = false;
+    if (action === 'flag') state.message.flagged = true;
+    if (action === 'unflag') state.message.flagged = false;
+  }
+  if (state.folderInfo && unseenDelta) {
+    state.folderInfo.unseen = Math.max(0, (Number(state.folderInfo.unseen) || 0) + unseenDelta);
+    renderFolders();
+  }
+  renderMessages({ preserve: true });
+  renderFolderHeader();
+  updateReaderButtons();
+}
+
+async function actionOn(action, uids, options = {}) {
+  if (!state.account || !state.folder) return false;
+  if (options.confirm && !window.confirm(options.confirm)) return false;
+  try {
+    await api('/api/action', {
+      method: 'POST',
+      body: JSON.stringify({ accountId: state.account, folder: state.folder, action, uids: (uids || []).map(String) })
+    });
+    return true;
+  } catch (err) {
+    if (!(err instanceof UnauthorizedError)) toast(err.message, 'error');
+    return false;
+  }
+}
+
+async function toggleFlag(uid, flag) {
+  const action = flag ? 'flag' : 'unflag';
+  const ok = await actionOn(action, [uid]);
+  if (ok) localUpdateFlags([uid], action);
+  return ok;
+}
+
+function markSeen(uid) {
+  const message = state.messages.find((item) => item.uid === String(uid));
+  if (!message || message.seen) return;
+  actionOn('read', [uid]).then((ok) => {
+    if (ok) localUpdateFlags([uid], 'read');
+  });
+}
+
+async function bulkAction(action) {
+  const uids = Array.from(state.selected);
+  if (!uids.length) return;
+  const isTrash = state.folderInfo && state.folderInfo.kind === 'trash';
+  let confirmText = '';
+  if (action === 'delete' || (action === 'trash' && isTrash)) {
+    confirmText = `Seçili ${uids.length} e-posta kalıcı olarak silinsin mi? Bu işlem geri alınamaz.`;
+  }
+  if (action === 'trash' && isTrash) action = 'delete';
+  const ok = await actionOn(action, uids, { confirm: confirmText });
+  if (!ok) return;
+  if (['read', 'unread', 'flag', 'unflag'].includes(action)) {
+    localUpdateFlags(uids, action);
+    toast(action === 'read' ? 'Okundu olarak işaretlendi.' : action === 'unread' ? 'Okunmadı olarak işaretlendi.' : action === 'flag' ? 'Yıldızlandı.' : 'Yıldız kaldırıldı.', 'ok');
+  } else {
+    removeMessagesLocally(uids);
+    toast(uids.length + ' ileti taşındı.', 'ok');
+  }
+  state.selected.clear();
+  updateSelectionUI();
+}
+
+function removeMessagesLocally(uids) {
+  const ids = new Set(uids.map(String));
+  const removed = state.messages.filter((message) => ids.has(message.uid));
+  const unseen = removed.filter((message) => !message.seen).length;
+  state.messages = state.messages.filter((message) => !ids.has(message.uid));
+  state.total = Math.max(0, state.total - removed.length);
+  for (const id of ids) state.selected.delete(id);
+  if (state.folderInfo) {
+    state.folderInfo.total = Math.max(0, (Number(state.folderInfo.total) || 0) - removed.length);
+    state.folderInfo.unseen = Math.max(0, (Number(state.folderInfo.unseen) || 0) - unseen);
+    renderFolders();
+  }
+  if (ids.has(String(state.activeUid))) closeReader();
+  renderMessages({ preserve: true });
+  renderFolderHeader();
+  renderListFoot();
+  updateSelectionUI();
+}
+
+async function markAllRead() {
+  if (!state.messages.length) return;
+  const ok = await actionOn('markAllRead', []);
+  if (!ok) return;
+  for (const message of state.messages) message.seen = true;
+  if (state.message) state.message.seen = true;
+  if (state.folderInfo) state.folderInfo.unseen = 0;
+  renderFolders();
+  renderMessages();
+  renderFolderHeader();
+  updateReaderButtons();
+  toast('Tüm iletiler okundu olarak işaretlendi.', 'ok');
+}
+
+async function emptyTrash() {
+  if (!state.folderInfo || state.folderInfo.kind !== 'trash') return;
+  const total = Number(state.folderInfo.total) || state.messages.length;
+  if (!window.confirm(`Çöp kutusundaki ${total} e-posta kalıcı olarak silinsin mi? Bu işlem geri alınamaz.`)) return;
+  const ok = await actionOn('empty', []);
+  if (!ok) return;
+  state.messages = [];
+  state.total = 0;
+  state.selected.clear();
+  state.folderInfo.total = 0;
+  state.folderInfo.unseen = 0;
+  closeReader();
+  renderFolders();
+  renderMessages();
+  renderFolderHeader();
+  renderListFoot();
+  toast('Çöp kutusu boşaltıldı.', 'ok');
+}
+
+/* ---------- Okuyucu ---------- */
+
+function showReader() {
+  const reader = $('#reader');
+  const view = $('#reader-view');
+  const empty = $('#reader-empty');
+  if (reader) reader.classList.add('open');
+  if (view) view.classList.remove('hidden');
+  if (empty) empty.classList.add('hidden');
+}
+
+function closeReader() {
+  state.activeUid = '';
+  state.message = null;
+  state.msgSeq += 1;
+  $('#reader')?.classList.remove('open');
+  $('#reader-view')?.classList.add('hidden');
+  $('#reader-empty')?.classList.remove('hidden');
+  $$('#mail-list .mail-row.active').forEach((row) => row.classList.remove('active'));
+}
+
+async function openMessage(uid) {
+  uid = String(uid);
+  if (!uid || !state.account || !state.folder) return;
+  state.activeUid = uid;
+  state.allowImages = false;
+  state.message = null;
+  $$('#mail-list .mail-row').forEach((row) => row.classList.toggle('active', row.dataset.uid === uid));
+  closeSidebar();
+  showReader();
+  const summary = state.messages.find((message) => message.uid === uid);
+  renderReaderLoading(summary);
+  const seq = ++state.msgSeq;
+  try {
+    const params = new URLSearchParams({ account: state.account, folder: state.folder, uid, images: '0' });
+    const data = await api('/api/message?' + params.toString());
+    if (seq !== state.msgSeq || state.activeUid !== uid) return;
+    state.message = data.message;
+    renderMessage(data.message);
+    markSeen(uid);
+  } catch (err) {
+    if (seq !== state.msgSeq) return;
+    if (err instanceof UnauthorizedError) return;
+    renderReaderError(err, summary);
+  }
+}
+
+function renderReaderLoading(summary) {
+  const subject = $('#reader-subject');
+  if (subject) subject.textContent = summary ? summary.subject : 'Yükleniyor…';
+  const body = $('#reader-body');
+  if (body) body.innerHTML = '<div style="padding:28px;font:14px/1.6 system-ui,sans-serif;color:#66708a">İleti yükleniyor…</div>';
+  $('#reader-images-notice')?.classList.add('hidden');
+  $('#reader-offline')?.classList.add('hidden');
+  $('#reader-attachments')?.classList.add('hidden');
+  $('#reader-attach-note')?.classList.add('hidden');
+  const sender = summary ? senderOf(summary) : { name: '—', address: '' };
+  setReaderMeta(sender, summary || {}, []);
+  updateReaderButtons();
+}
+
+function setReaderMeta(sender, message, toList) {
+  const nameNode = $('#reader-from-name');
+  const addrNode = $('#reader-from-addr');
+  const toNode = $('#reader-to');
+  const dateNode = $('#reader-date');
+  const avatar = $('#reader-avatar');
+  if (nameNode) nameNode.textContent = sender.name || '—';
+  if (addrNode) addrNode.textContent = sender.address ? `<${sender.address}>` : '';
+  if (toNode) {
+    const text = addressLine(toList);
+    toNode.innerHTML = text ? `Kime: <b>${esc(text)}</b>` : '';
+  }
+  if (dateNode) dateNode.textContent = fullDate(message.date);
+  if (avatar) {
+    avatar.textContent = initial(sender.name);
+    avatar.style.setProperty('--c', colorFor(sender.address || sender.name));
+  }
+}
+
+function wrapEmailHtml(html, text) {
+  const fallback = String(text || '')
+    .split(/\n{2,}/)
+    .map((paragraph) => `<p>${esc(paragraph).replace(/\n/g, '<br>')}</p>`)
+    .join('');
+  const content = html && String(html).trim() ? String(html) : fallback || '<p style="color:#66708a">(İçerik yok)</p>';
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>
+    html,body{margin:0;padding:0;background:#fff;color:#1c2233;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.6;word-break:break-word}
+    body{padding:18px}
+    img{max-width:100%;height:auto}
+    a{color:#3b5bdb}
+    table{max-width:100%!important;border-collapse:collapse}
+    pre{white-space:pre-wrap}
+    blockquote{margin:8px 0;padding-left:12px;border-left:3px solid #dfe3ee;color:#5d6784}
+  </style></head><body>${content}</body></html>`;
+}
+
+function renderMessage(message) {
+  if (!message) return;
+  const sender = senderOf(message);
+  const subject = $('#reader-subject');
+  if (subject) subject.textContent = message.subject || '(Konu yok)';
+  setReaderMeta(sender, message, message.to);
+  const offline = $('#reader-offline');
+  if (offline) {
+    offline.classList.toggle('hidden', !message.offline);
+    const text = $('#reader-offline-text');
+    if (text && message.offline) text.textContent = message.warning || 'Çevrimdışı önbellekten gösteriliyor.';
+  }
+  const imagesNotice = $('#reader-images-notice');
+  if (imagesNotice) imagesNotice.classList.toggle('hidden', !message.blockedImages);
+  const body = $('#reader-body');
+  if (body) {
+    body.innerHTML = '';
+    const frame = document.createElement('iframe');
+    frame.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox');
+    frame.setAttribute('referrerpolicy', 'no-referrer');
+    frame.setAttribute('title', 'E-posta içeriği');
+    frame.style.height = 'clamp(260px, 54vh, 720px)';
+    frame.srcdoc = wrapEmailHtml(message.html, message.text);
+    body.appendChild(frame);
+  }
+  const attachments = Array.isArray(message.attachments) ? message.attachments : [];
+  const attachBox = $('#reader-attachments');
+  if (attachBox) {
+    attachBox.classList.toggle('hidden', !attachments.length);
+    attachBox.innerHTML = attachments.map((attachment) =>
+      `<span class="attach" title="${esc(attachment.filename)}">${ico('paperclip', 'ic')}<span>${esc(attachment.filename)}</span><small>${esc(formatBytes(attachment.size))}</small></span>`
+    ).join('');
+  }
+  const attachNote = $('#reader-attach-note');
+  if (attachNote) attachNote.classList.toggle('hidden', !attachments.length);
+  updateReaderButtons();
+  const scroll = $('#reader-scroll');
+  if (scroll) scroll.scrollTop = 0;
+}
+
+function renderReaderError(err, summary) {
+  const sender = summary ? senderOf(summary) : { name: '—', address: '' };
+  setReaderMeta(sender, summary || {}, summary ? summary.to : []);
+  const body = $('#reader-body');
+  if (body) {
+    body.innerHTML = `<div style="padding:28px;font:14px/1.6 system-ui,sans-serif;color:#7a3b46">
+      <strong>İleti açılamadı.</strong><br>${esc(err && err.message ? err.message : 'Bilinmeyen hata')}
+    </div>`;
+  }
+  $('#reader-images-notice')?.classList.add('hidden');
+  $('#reader-offline')?.classList.add('hidden');
+  $('#reader-attachments')?.classList.add('hidden');
+  $('#reader-attach-note')?.classList.add('hidden');
+  updateReaderButtons();
+}
+
+function updateReaderButtons() {
+  const message = state.message;
+  const flag = $('#btn-reader-flag');
+  if (flag) {
+    const on = Boolean(message && message.flagged);
+    flag.classList.toggle('active', on);
+    flag.setAttribute('aria-pressed', String(on));
+    flag.title = on ? 'Yıldızı kaldır' : 'Yıldızla';
+    flag.innerHTML = starIco(on, 'ic');
+  }
+  const images = $('#btn-reader-images');
+  if (images) images.classList.toggle('hidden', !(message && message.blockedImages));
+  const unread = $('#btn-reader-unread');
+  if (unread) unread.title = message && message.seen ? 'Okunmadı olarak işaretle' : 'Okundu olarak işaretle';
+  updateActionAvailability();
+}
+
+async function showReaderImages() {
+  if (!state.message) return;
+  const scroll = $('#reader-scroll');
+  const top = scroll ? scroll.scrollTop : 0;
+  try {
+    const params = new URLSearchParams({ account: state.account, folder: state.folder, uid: String(state.message.uid), images: '1' });
+    const data = await api('/api/message?' + params.toString());
+    state.message = data.message;
+    state.allowImages = true;
+    renderMessage(data.message);
+    if (scroll) scroll.scrollTop = top;
+  } catch (err) {
+    if (!(err instanceof UnauthorizedError)) toast(err.message, 'error');
+  }
+}
+
+async function readerFlag() {
+  if (!state.message) return;
+  const uid = String(state.message.uid);
+  const next = !state.message.flagged;
+  const ok = await toggleFlag(uid, next);
+  if (ok) toast(next ? 'Yıldızlandı.' : 'Yıldız kaldırıldı.', 'ok');
+}
+
+async function readerUnread() {
+  if (!state.message) return;
+  const uid = String(state.message.uid);
+  const ok = await actionOn('unread', [uid]);
+  if (!ok) return;
+  localUpdateFlags([uid], 'unread');
+  toast('Okunmadı olarak işaretlendi.', 'ok');
+  closeReader();
+}
+
+async function readerMove(action) {
+  if (!state.message) return;
+  const uid = String(state.message.uid);
+  const isTrash = state.folderInfo && state.folderInfo.kind === 'trash';
+  const permanent = action === 'delete' || (action === 'trash' && isTrash);
+  const confirmText = permanent ? 'Bu e-posta kalıcı olarak silinsin mi? Bu işlem geri alınamaz.' : '';
+  const ok = await actionOn(permanent ? 'delete' : action, [uid], { confirm: confirmText });
+  if (!ok) return;
+  closeReader();
+  removeMessagesLocally([uid]);
+  toast(permanent ? 'E-posta kalıcı olarak silindi.' : 'E-posta taşındı.', 'ok');
+}
+
+function replyText(message, mode) {
+  const sender = senderOf(message);
+  const raw = message.text || String(message.preview || '').trim();
+  const quoted = String(raw)
+    .slice(0, 12000)
+    .split(/\r?\n/)
+    .slice(0, 120)
+    .join('\n');
+  if (mode === 'forward') {
+    return `\n\n---------- İletilen mesaj ----------\nKimden: ${sender.name}${sender.address ? ` <${sender.address}>` : ''}\nTarih: ${fullDate(message.date)}\nKonu: ${message.subject || ''}\n\n${quoted}`;
+  }
+  const quotedLines = quoted.split('\n').map((line) => '> ' + line).join('\n');
+  return `\n\n${fullDate(message.date)} tarihinde ${sender.name}${sender.address ? ` <${sender.address}>` : ''} yazdı:\n${quotedLines}`;
+}
+
+function openReply(mode) {
+  const message = state.message;
+  if (!message) return;
+  const sender = senderOf(message);
+  const subject = String(message.subject || '');
+  const prefix = mode === 'forward' ? 'Fwd: ' : 'Re: ';
+  const subjectWithPrefix = new RegExp('^' + (mode === 'forward' ? 'fwd' : 're') + '\\s*:', 'i').test(subject) ? subject : prefix + subject;
+  openCompose({
+    mode,
+    to: mode === 'forward' ? '' : sender.address,
+    subject: subjectWithPrefix,
+    body: replyText(message, mode)
+  });
+}
+
+/* ---------- Beste ---------- */
+
+function openCompose(options = {}) {
+  const account = currentAccount();
+  if (!account) {
+    toast('Önce masaüstü uygulamasından bir hesap ekleyin.', 'error');
+    return;
+  }
+  state.composeMode = options.mode || 'new';
+  const modal = $('#compose');
+  if (!modal) return;
+  $('#compose-title').textContent = state.composeMode === 'forward' ? 'İlet' : state.composeMode === 'reply' ? 'Yanıtla' : 'Yeni e-posta';
+  $('#compose-account').textContent = account.email + (account.local ? ' · yerel' : '');
+  $('#compose-to').value = options.to || '';
+  $('#compose-cc').value = options.cc || '';
+  $('#compose-bcc').value = options.bcc || '';
+  $('#compose-subject').value = options.subject || '';
+  $('#compose-body').value = options.body || '';
+  const stateNode = $('#compose-state');
+  if (stateNode) { stateNode.textContent = ''; stateNode.className = 'send-state'; }
+  $('#compose-cc-row')?.classList.add('hidden');
+  $('#compose-bcc-row')?.classList.add('hidden');
+  const toggle = $('#compose-cc-toggle');
+  if (toggle) toggle.textContent = 'Cc / Bcc ekle';
+  modal.classList.remove('hidden');
+  const body = $('#compose-body');
+  setTimeout(() => {
+    if (state.composeMode === 'new') $('#compose-to')?.focus();
+    else {
+      body?.focus();
+      try { body?.setSelectionRange(0, 0); } catch { /* yoksay */ }
+    }
+  }, 60);
+}
+
+function closeCompose() {
+  $('#compose')?.classList.add('hidden');
+  const stateNode = $('#compose-state');
+  if (stateNode) { stateNode.textContent = ''; stateNode.className = 'send-state'; }
+}
+
+async function sendCompose(event) {
+  event.preventDefault();
+  const account = currentAccount();
+  if (!account) return;
+  const to = $('#compose-to').value.trim();
+  if (!to) {
+    setComposeState('En az bir alıcı girin.', 'error');
+    $('#compose-to')?.focus();
+    return;
+  }
+  if (!to.includes('@')) {
+    setComposeState('Geçerli bir e-posta adresi girin.', 'error');
+    $('#compose-to')?.focus();
+    return;
+  }
+  const button = $('#compose-send');
+  const original = button ? button.innerHTML : '';
+  if (button) {
+    button.disabled = true;
+    button.innerHTML = `<svg class="ic spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg> Gönderiliyor…`;
+  }
+  setComposeState('Gönderiliyor…', '');
+  try {
+    await api('/api/send', {
+      method: 'POST',
+      body: JSON.stringify({
+        accountId: state.account,
+        to,
+        cc: $('#compose-cc').value.trim(),
+        bcc: $('#compose-bcc').value.trim(),
+        subject: $('#compose-subject').value.trim(),
+        text: $('#compose-body').value
+      })
+    });
+    closeCompose();
+    toast('E-posta gönderildi.', 'ok');
+    const sent = state.folders.find((folder) => folder.kind === 'sent');
+    if (sent) sent.total = (Number(sent.total) || 0) + 1;
+    if (state.folderInfo && state.folderInfo.kind === 'sent') await loadMessages();
+    else renderFolders();
+  } catch (err) {
+    if (!(err instanceof UnauthorizedError)) {
+      setComposeState(err.message, 'error');
+      toast(err.message, 'error');
+    }
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.innerHTML = original;
+    }
+  }
+}
+
+function setComposeState(message, kind) {
+  const node = $('#compose-state');
+  if (!node) return;
+  node.textContent = message || '';
+  node.className = 'send-state' + (kind ? ' ' + kind : '');
+}
+
+/* ---------- AI ---------- */
+
+function aiOpen(force) {
+  const drawer = $('#ai-drawer');
+  if (!drawer) return;
+  const open = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+  drawer.classList.toggle('open', open);
+  drawer.setAttribute('aria-hidden', String(!open));
+  $('#btn-ai')?.classList.toggle('active', open);
+  if (open) {
+    updateOverlay();
+    setTimeout(() => $('#ai-input')?.focus(), 120);
+  } else {
+    updateOverlay();
+  }
+}
+
+function aiIntro() {
+  return '<div class="ai-bubble bot">Merhaba! E-postalarınızı özetleyebilir, yanıt taslağı hazırlayabilir veya aradığınızı bulmanıza yardım edebilirim. Toplu işlemler için iletileri seçip üstteki düğmeleri kullanın.</div>';
+}
+
+function renderAi() {
+  const host = $('#ai-messages');
+  if (!host) return;
+  host.innerHTML = aiIntro() + state.aiMessages.map((message) => {
+    if (message.error) return `<div class="ai-bubble bot error">${esc(message.content)}</div>`;
+    return `<div class="ai-bubble ${message.role === 'user' ? 'user' : 'bot'}">${esc(message.content)}</div>`;
+  }).join('');
+  host.scrollTop = host.scrollHeight;
+}
+
+function aiContext() {
+  const account = currentAccount();
+  const folder = state.folderInfo;
+  const lines = [
+    'Sen XShezz Mail web panelinde yardımcı olan bir e-posta asistanısın. Türkçe, kısa ve net yanıt ver.',
+    'Kullanıcı senden e-posta silme/taşıma gibi bir işlem isterse, panelde iletileri seçip üst araç çubuğundaki düğmeleri kullanması gerektiğini söyle.',
+    account ? `Aktif hesap: ${account.email}.` : '',
+    folder ? `Açık klasör: ${folderLabel(folder)}.` : '',
+    state.messages.length ? 'Görünen son iletiler:' : ''
+  ].filter(Boolean);
+  for (const message of state.messages.slice(0, 24)) {
+    const sender = senderOf(message);
+    lines.push(`- ${sender.name}: ${String(message.subject || '').slice(0, 100)}${message.seen ? '' : ' (okunmamış)'}`);
+  }
+  if (state.message) {
+    lines.push(`Açık ileti: ${state.message.subject || ''} — ${senderOf(state.message).name}`);
+  }
+  return lines.join('\n').slice(0, 3000);
+}
+
+function aiAddTyping() {
+  const host = $('#ai-messages');
+  if (!host) return null;
+  const node = document.createElement('div');
+  node.className = 'ai-bubble bot typing';
+  node.innerHTML = '<i></i><i></i><i></i>';
+  host.appendChild(node);
+  host.scrollTop = host.scrollHeight;
+  return node;
+}
+
+async function aiSend() {
+  if (state.aiBusy) return;
+  const input = $('#ai-input');
+  if (!input) return;
+  const text = input.value.trim();
+  if (!text) return;
+  state.aiMessages.push({ role: 'user', content: text });
+  input.value = '';
+  input.style.height = 'auto';
+  state.aiBusy = true;
+  renderAi();
+  const typing = aiAddTyping();
+  const button = $('#ai-send');
+  if (button) button.disabled = true;
+  try {
+    const data = await api('/api/ai/chat', {
+      method: 'POST',
+      body: JSON.stringify({
+        messages: state.aiMessages.slice(-10).filter((message) => !message.error).map((message) => ({ role: message.role, content: message.content })),
+        system: aiContext()
+      })
+    });
+    typing?.remove();
+    const reply = data.text || '(AI boş yanıt döndürdü.)';
+    state.aiMessages.push({ role: 'assistant', content: reply });
+    renderAi();
+  } catch (err) {
+    typing?.remove();
+    if (!(err instanceof UnauthorizedError)) {
+      state.aiMessages.push({ role: 'assistant', content: err.message || 'AI yanıtı alınamadı.', error: true });
+      renderAi();
+    }
+  } finally {
+    state.aiBusy = false;
+    if (button) button.disabled = false;
+    input.focus();
+  }
+}
+
+/* ---------- Kenar çubuğu / katman ---------- */
+
+function closeSidebar() {
+  $('#sidebar')?.classList.remove('open');
+  $('#btn-menu')?.classList.remove('active');
+  updateOverlay();
+}
+
+function toggleSidebar() {
+  const sidebar = $('#sidebar');
+  if (!sidebar) return;
+  sidebar.classList.toggle('open');
+  updateOverlay();
+  if (sidebar.classList.contains('open')) $('#btn-menu')?.classList.add('active');
+  else $('#btn-menu')?.classList.remove('active');
+}
+
+function updateOverlay() {
+  const overlay = $('#overlay');
+  if (!overlay) return;
+  const open = Boolean($('#sidebar')?.classList.contains('open') || $('#ai-drawer')?.classList.contains('open'));
+  overlay.classList.toggle('hidden', !open);
+}
+
+/* ---------- Olaylar ---------- */
+
+function bindEvents() {
+  $('#gate-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const token = $('#token-input').value.trim();
+    connect(token);
+  });
+  $('#gate-theme')?.addEventListener('click', toggleTheme);
+  $('#btn-theme')?.addEventListener('click', toggleTheme);
+  $('#btn-lock')?.addEventListener('click', () => {
+    if (window.confirm('Paneli kilitleyip erişim belirtecini bu cihazdan kaldırmak istiyor musunuz?')) lock('Panel kilitlendi. Devam etmek için erişim belirtecini girin.');
+  });
+  $('#btn-menu')?.addEventListener('click', toggleSidebar);
+  $('#btn-compose')?.addEventListener('click', () => openCompose());
+  $('#btn-ai')?.addEventListener('click', () => aiOpen());
+  $('#ai-close')?.addEventListener('click', () => aiOpen(false));
+  $('#ai-clear')?.addEventListener('click', () => {
+    state.aiMessages = [];
+    renderAi();
+    toast('Sohbet temizlendi.');
+  });
+  $('#overlay')?.addEventListener('click', () => {
+    closeSidebar();
+    aiOpen(false);
+    $('#btn-menu')?.classList.remove('active');
+  });
+
+  const refresh = async () => {
+    if (!state.account) return;
+    await refreshFolders();
+    if (state.activeUid) await openMessage(state.activeUid);
+    else await loadMessages();
+    toast('Yenilendi.');
+  };
+  $('#btn-refresh')?.addEventListener('click', refresh);
+  $('#btn-list-refresh')?.addEventListener('click', refresh);
+  $('#btn-folders-refresh')?.addEventListener('click', async () => {
+    if (!state.account) return;
+    await refreshFolders();
+    toast('Klasörler yenilendi.');
+  });
+
+  $('#search')?.addEventListener('input', (event) => {
+    state.query = event.target.value.trim();
+    renderMessages();
+    renderListFoot();
+  });
+
+  $('#accounts')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-account]');
+    if (button) selectAccount(button.dataset.account);
+  });
+
+  $('#folders')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-folder]');
+    if (button) selectFolder(button.dataset.folder);
+  });
+
+  $('#select-all')?.addEventListener('change', (event) => {
+    const checked = event.target.checked;
+    for (const message of filteredMessages()) {
+      if (checked) state.selected.add(message.uid);
+      else state.selected.delete(message.uid);
+    }
+    updateSelectionUI();
+  });
+
+  $('#bulkbar')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-bulk]');
+    if (button) bulkAction(button.dataset.bulk);
+  });
+
+  $('#btn-mark-all')?.addEventListener('click', markAllRead);
+  $('#btn-empty-trash')?.addEventListener('click', emptyTrash);
+  $('#list-foot')?.addEventListener('click', (event) => {
+    if (event.target.closest('#btn-load-more')) {
+      state.limit = Math.min(300, state.limit + 60);
+      loadMessages();
+    }
+    if (event.target.closest('#btn-empty-trash')) emptyTrash();
+  });
+
+  $('#mail-list')?.addEventListener('click', (event) => {
+    const retry = event.target.closest('[data-retry]');
+    if (retry) {
+      if (retry.dataset.retry === 'folders') selectAccount(state.account);
+      else loadMessages();
+      return;
+    }
+    const star = event.target.closest('[data-star]');
+    if (star) {
+      event.stopPropagation();
+      const uid = star.dataset.star;
+      const message = state.messages.find((item) => item.uid === uid);
+      toggleFlag(uid, !(message && message.flagged));
+      return;
+    }
+    const checkbox = event.target.closest('[data-select]');
+    if (checkbox) {
+      const uid = checkbox.dataset.select;
+      if (checkbox.checked) state.selected.add(uid);
+      else state.selected.delete(uid);
+      updateSelectionUI();
+      return;
+    }
+    if (event.target.closest('button')) return;
+    const row = event.target.closest('[data-uid]');
+    if (row) openMessage(row.dataset.uid);
+  });
+
+  $('#mail-list')?.addEventListener('keydown', (event) => {
+    const row = event.target.closest('[data-uid]');
+    if (!row) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openMessage(row.dataset.uid);
+    }
+  });
+
+  $('#btn-reader-close')?.addEventListener('click', closeReader);
+  $('#btn-reader-back')?.addEventListener('click', closeReader);
+  $('#btn-reader-archive')?.addEventListener('click', () => readerMove('archive'));
+  $('#btn-reader-spam')?.addEventListener('click', () => readerMove('spam'));
+  $('#btn-reader-trash')?.addEventListener('click', () => readerMove('trash'));
+  $('#btn-reader-delete')?.addEventListener('click', () => readerMove('delete'));
+  $('#btn-reader-flag')?.addEventListener('click', readerFlag);
+  $('#btn-reader-unread')?.addEventListener('click', readerUnread);
+  $('#btn-reader-images')?.addEventListener('click', showReaderImages);
+  $('#btn-show-images')?.addEventListener('click', showReaderImages);
+  $('#btn-reply')?.addEventListener('click', () => openReply('reply'));
+  $('#btn-forward')?.addEventListener('click', () => openReply('forward'));
+
+  $('#compose-close')?.addEventListener('click', closeCompose);
+  $('#compose-cancel')?.addEventListener('click', closeCompose);
+  $('#compose')?.addEventListener('click', (event) => {
+    if (event.target === $('#compose')) closeCompose();
+  });
+  $('#compose-form')?.addEventListener('submit', sendCompose);
+  $('#compose-cc-toggle')?.addEventListener('click', () => {
+    const rowCc = $('#compose-cc-row');
+    const rowBcc = $('#compose-bcc-row');
+    const opening = rowCc && rowCc.classList.contains('hidden');
+    rowCc?.classList.toggle('hidden', !opening);
+    rowBcc?.classList.toggle('hidden', !opening);
+    const toggle = $('#compose-cc-toggle');
+    if (toggle) toggle.textContent = opening ? 'Cc / Bcc gizle' : 'Cc / Bcc ekle';
+    if (opening) $('#compose-cc')?.focus();
+  });
+
+  $('#ai-send')?.addEventListener('click', aiSend);
+  $('#ai-input')?.addEventListener('input', (event) => {
+    const node = event.target;
+    node.style.height = 'auto';
+    node.style.height = Math.min(130, node.scrollHeight) + 'px';
+  });
+  $('#ai-input')?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      aiSend();
+    }
+  });
+  $$('.ai-quick [data-prompt]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const input = $('#ai-input');
+      if (!input) return;
+      input.value = button.dataset.prompt || '';
+      aiSend();
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const target = event.target;
+    const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+    if (event.key === 'Escape') {
+      if (!$('#compose')?.classList.contains('hidden')) { closeCompose(); return; }
+      if ($('#ai-drawer')?.classList.contains('open')) { aiOpen(false); return; }
+      if ($('#reader')?.classList.contains('open')) { closeReader(); return; }
+      closeSidebar();
+      return;
+    }
+    if (typing || !state.connected) return;
+    if (!$('#compose')?.classList.contains('hidden')) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'c' || event.key === 'C') { event.preventDefault(); openCompose(); }
+    else if (event.key === 'r' || event.key === 'R') { if (state.message) { event.preventDefault(); openReply('reply'); } }
+    else if (event.key === 'u' || event.key === 'U') { if (state.message) { event.preventDefault(); readerUnread(); } }
+    else if (event.key === 'j' || event.key === 'J' || event.key === 'k' || event.key === 'K') {
+      if (!state.messages.length) return;
+      event.preventDefault();
+      const index = state.messages.findIndex((message) => message.uid === state.activeUid);
+      const delta = event.key === 'j' || event.key === 'J' ? 1 : -1;
+      const next = state.messages[Math.min(state.messages.length - 1, Math.max(0, index === -1 ? (delta > 0 ? 0 : state.messages.length - 1) : index + delta))];
+      if (next) openMessage(next.uid);
+    }
+    else if (event.key === '/') { event.preventDefault(); $('#search')?.focus(); }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960) {
+      $('#sidebar')?.classList.remove('open');
+      updateOverlay();
+    }
+  });
+}
+
+/* ---------- Başlangıç ---------- */
+
+function init() {
+  const urlToken = tokenFromUrl();
+  state.token = urlToken || storageGet(TOKEN_KEY);
+  const savedTheme = storageGet(THEME_KEY);
+  applyTheme(savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  bindEvents();
+  renderAi();
+  if (state.token) {
+    connect(state.token);
+  } else {
+    showGate('');
+  }
+}
+
+init();
+  </script>
+</body>
+</html>
